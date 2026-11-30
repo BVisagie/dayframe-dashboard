@@ -325,3 +325,12 @@ colours. Broader browser projects and baselines remain optional local tools.
 Review intentional visual changes before updating their baselines in the
 pinned container; remove custom workarounds when Bootstrap gains the missing
 capability.
+
+## 6.0.0-alpha.2 — review pending
+
+Candidate pin prepared by the weekly registry check. Before merge, record token
+changes, component adoption, workarounds and the app CSS footprint, and review
+the feature map. Run `npm run check`, `npm test`, `npm run build` and the fast
+`npm run test:browser`, and manually review affected controls and themes.
+Require CI and the trusted full-history secret check on this candidate.
+Additional browser engines and viewport cases are optional developer checks.

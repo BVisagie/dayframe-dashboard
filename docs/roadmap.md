@@ -60,6 +60,9 @@ component that Bootstrap ships.
 
 ### Feature map
 
+Bootstrap `6.0.0-alpha.2` upgrade review is pending. Review every mapping below
+before merging the candidate pin.
+
 This table shows how the dashboard uses Bootstrap `6.0.0-alpha.1`. It is
 reviewed with every Bootstrap release.
 

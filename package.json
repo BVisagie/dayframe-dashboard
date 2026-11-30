@@ -20,7 +20,7 @@
     "@fontsource-variable/geist": "5.3.0",
     "@fontsource-variable/geist-mono": "5.3.0",
     "@fontsource-variable/martian-mono": "5.3.0",
-    "bootstrap": "6.0.0-alpha.1",
+    "bootstrap": "6.0.0-alpha.2",
     "bootstrap-icons": "1.13.2",
     "svelte": "5.57.3",
     "vanilla-calendar-pro": "3.4.0"
