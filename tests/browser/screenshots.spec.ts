@@ -8,6 +8,14 @@ import {
 } from './fixtures';
 import { themeSchemes, views } from './matrix';
 
+const installed = (name: string): string =>
+  JSON.parse(readFileSync(`node_modules/${name}/package.json`, 'utf8')).version;
+// The footer credit names exact dependency versions. It is asserted as text, then
+// captured with the versions the baselines were taken with, because a mask or a
+// shorter string still follows the text's width and can reflow the footer.
+const credit = `Built with Bootstrap ${installed('bootstrap')}, Svelte ${installed('svelte')} and Vite ${installed('vite')}.`;
+const capturedCredit = 'Built with Bootstrap 6.0.0-alpha.1, Svelte 5.59.2 and Vite 8.4.0.';
+
 test.beforeAll(async ({ browser }, testInfo) => {
   if (testInfo.config.updateSnapshots !== 'none') {
     expect(
@@ -47,6 +55,9 @@ for (const { theme, scheme } of themeSchemes) {
         audit.external,
         'Screenshots use deterministic simulation with no live calls',
       ).toHaveLength(0);
+      const stackCredit = page.getByText(credit, { exact: true });
+      await expect(stackCredit).toBeVisible();
+      await stackCredit.evaluate((node, text) => { node.textContent = text; }, capturedCredit);
       await expect(page).toHaveScreenshot(`${theme.id}-${scheme}-${view}.png`, {
         fullPage: true,
         animations: 'disabled',

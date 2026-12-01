@@ -492,8 +492,8 @@ and 2. Required CI selects 1280×720 and 390×844 at DPR 1.
 ## Tracking Bootstrap
 
 - **Pinned version:** Bootstrap is pinned to an exact version and excluded from
-  Dependabot updates. A dedicated weekly registry check prepares upgrade
-  drafts for newer 6.x releases, including pre-releases.
+  Dependabot updates. A dedicated weekly registry check prepares an upgrade
+  branch and issue for newer 6.x releases, including pre-releases.
 - **Upgrade checks:** require the same three CI jobs and 34 browser cases as
   every change. Manually review affected components, themes and viewports,
   including keyboard operation, visible focus, contrast, reduced motion and
@@ -638,8 +638,8 @@ complete; publication belongs to the maintainer and remains pending.
 
 Hosted [weekly maintenance run `39766411779`](https://github.com/BVisagie/dayframe-dashboard/actions/runs/39766411779)
 passed both jobs: the skill bytes match upstream and the Bootstrap pin is
-current. Neither job needed an update PR. Maintenance draft creation is outside
-the approved launch work; its permission setting is unchanged.
+current. Neither job needed an update PR. Since December 2026 an update
+pushes a branch and opens an issue; Actions still may not create pull requests.
 
 Open-Meteo's [current terms](https://open-meteo.com/en/terms) were reviewed on
 2026-10-22. The free API is for non-commercial use with attribution and rate
@@ -701,7 +701,7 @@ policy.
 | Bootstrap integration  | Real plugins through Svelte actions; Datepicker updates and NavOverflow clone navigation/active-state synchronization; historical full browser checks passed | Three-job CI and targeted manual upgrade review                                             |
 | Layout and themes      | Default, Nebuchadnezzar and Tideline; historical reviewed 400-image set passed at `8c58cba`; all six desktop dimensions fit without lowering the root floor  | Three-job CI and targeted manual review of affected themes and viewports                    |
 | Sources                | Allowed live adapters, caching, fallbacks, backoff and default ten-second deadlines; hosted adapter checks passed                                            | No real account connections are needed                                                      |
-| Bootstrap tracking     | Exact `6.0.0-alpha.1` pin, lens, About panel, gap log, measured app CSS footprint and hosted maintenance checks at `989c971`                                 | Maintenance draft creation is outside the approved launch scope                             |
+| Bootstrap tracking     | Exact `6.0.0-alpha.1` pin, lens, About panel, gap log, measured app CSS footprint and hosted maintenance checks at `989c971`                                 | Maintenance updates arrive as a branch and an issue; the maintainer opens the PR            |
 | Privacy and deployment | Public repository; indexed Pages launch, full-history scans and exact-SHA status at `8358b7e`; live artifact match, HTTPS and branch protection verified     | Publication belongs to the maintainer; M5 remains open until publication links are recorded |
 
 Milestone completion requires the proof in each definition below. Implemented

@@ -1,6 +1,6 @@
 # Dependency audit
 
-Rechecked on 4 November 2026 against public npm metadata, official release/tag
+Rechecked on 1 December 2026 against public npm metadata, official release/tag
 records and container manifests. Ordinary dependencies use current stable
 releases; Bootstrap follows the newest published v6 prerelease. The exact
 package graph is in `package-lock.json`; workflow Actions use full commit SHAs.
@@ -19,36 +19,36 @@ All direct pins were checked against their supported release tracks:
 | `@fontsource-variable/martian-mono`               | `5.3.0`                             |
 | `bootstrap`                                       | `6.0.0-alpha.1`                     |
 | `bootstrap-icons`                                 | `1.13.2`                            |
-| `svelte`                                          | `5.57.3`                            |
-| `vanilla-calendar-pro`                            | `3.4.0`                             |
-| `@axe-core/playwright`                            | `4.14.0`                            |
+| `svelte`                                          | `5.59.2`                            |
+| `vanilla-calendar-pro`                            | `3.4.2`                             |
+| `@axe-core/playwright`                            | `4.14.1`                            |
 | `@eslint/js`                                      | `10.0.1`                            |
 | `@playwright/test`                                | `1.64.1`                            |
-| `@sveltejs/vite-plugin-svelte`                    | `7.3.1`                             |
-| `@types/node`                                     | `26.6.6`                            |
+| `@sveltejs/vite-plugin-svelte`                    | `7.3.2`                             |
+| `@types/node`                                     | `26.6.11`                           |
 | `@typescript/native`                              | `npm:typescript@7.0.2`              |
-| `eslint`                                          | `10.14.0`                           |
-| `globals`                                         | `17.14.0`                           |
+| `eslint`                                          | `10.16.0`                           |
+| `globals`                                         | `17.15.0`                           |
 | `lightningcss`                                    | `1.33.0`                            |
-| `postcss`                                         | `8.5.32`                            |
-| `prettier`                                        | `3.9.10`                            |
-| `prettier-plugin-svelte`                          | `4.1.1`                             |
-| `sass`                                            | `1.107.1`                           |
-| `svelte-check`                                    | `4.7.8`                             |
+| `postcss`                                         | `8.5.34`                            |
+| `prettier`                                        | `3.10.1`                            |
+| `prettier-plugin-svelte`                          | `4.2.0`                             |
+| `sass`                                            | `1.108.2`                           |
+| `svelte-check`                                    | `4.7.9`                             |
 | `typescript`                                      | `npm:@typescript/typescript6@6.0.2` |
-| `vite`                                            | `8.3.5`                             |
+| `vite`                                            | `8.4.0`                             |
 
 TypeScript 7.0.2 supplies `tsc` for tooling checks. Svelte checking retains
 TypeScript API 6.0.3 through the 6.0.2 compatibility facade: TypeScript 7.0
 has no programmatic compiler API, and the current Svelte checker requires
 TypeScript 5 or 6. This uses [Microsoft's documented npm aliases](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6-0),
 with no experimental checker flag or peer override. `npm run check` keeps the
-complete Svelte checker. See [the checker peer metadata](https://registry.npmjs.org/svelte-check/4.7.8).
+complete Svelte checker. See [the checker peer metadata](https://registry.npmjs.org/svelte-check/4.7.9).
 
 Bootstrap's npm `latest` tag points to v5, so using it would downgrade the
 demonstrator. [Published metadata](https://registry.npmjs.org/bootstrap) confirms
-6.0.0-alpha.1 is current on the v6 track; this audit needs no Bootstrap upgrade
-PR. Other prereleases, including Playwright and Prettier alphas, are excluded.
+6.0.0-alpha.2 is the newest v6 release. The pin stays at 6.0.0-alpha.1 until
+that release's dedicated upgrade PR. Other prereleases, including Playwright and Prettier alphas, are excluded.
 
 The original graph audit covered 181 lockfile nodes and 176 package names.
 It found no compatible lock-only refreshes and no registry advisory findings
@@ -120,6 +120,22 @@ its current OCI index, `sha256:f76885029244e5a384243a930ff283cef67d90653978ee27a
 while retaining the matching package version and existing screenshot checks. The vendored design
 skill still matches canonical upstream bytes. The TypeScript compatibility
 aliases remain current and satisfy the checker's supported TypeScript 6 API.
+
+## Dependency sweep, 1 December 2026
+
+This sweep supersedes Dependabot PRs #21, #22 and #23. It applies Svelte
+5.59.2, vanilla-calendar-pro 3.4.2 and the development-tools group, and adds
+newer `globals`, PostCSS and `svelte-check` releases. ESLint 10.16.0 moves to
+minimatch 11, which closes the globparts advisory recorded in the 4 November
+sweep, and
+`npm audit fix` raises `cross-spawn` to 7.1.2. No `--force` fix or override is
+used. `npm audit` now reports **zero vulnerabilities**, including development
+packages. The lockfile contains 210 non-root package nodes and 205 distinct
+actual package names.
+
+Bootstrap 6.0.0-alpha.2 is published and gets its own dedicated upgrade.
+Playwright 1.65 is available but stays at 1.64.1 until it is upgraded with its
+container image and baselines, as described in [CI](ci.md#weekly-maintenance).
 
 ## Actions and execution environment
 
