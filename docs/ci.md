@@ -419,6 +419,20 @@ comparator; assertions, tags and tolerances are unchanged. The other 384
 optional historical baselines have not been recaptured. All nine README
 showcase images were recaptured for the updated visible credit.
 
+## Masked stack credit
+
+The footer credit names the exact Bootstrap, Svelte and Vite versions, so
+every patch to one of them used to fail all 16 required screenshots. Since
+the December 2026 dependency sweep, `screenshots.spec.ts` asserts that the
+credit is visible with the versions installed in `node_modules`, then masks
+that line in each capture. The 16 baselines use the exact actuals from pinned
+Resolute [run `46731267028`](https://github.com/BVisagie/dayframe-dashboard/actions/runs/46731267028)
+(`browser-report` artifact `15533880733`). Each differs from its predecessor
+only in the masked footer line, apart from single antialiased pixels on
+header curves in Nebuchadnezzar dark and Tideline dark Summary at 1280×720.
+Dimensions, assertions, tags and tolerances are unchanged, and the same run
+passed all 18 functional cases.
+
 ## Weekly maintenance
 
 The [dependency audit](dependencies.md) records the current package, action,
