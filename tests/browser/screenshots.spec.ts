@@ -8,6 +8,12 @@ import {
 } from './fixtures';
 import { themeSchemes, views } from './matrix';
 
+const installed = (name: string): string =>
+  JSON.parse(readFileSync(`node_modules/${name}/package.json`, 'utf8')).version;
+// The footer credit names exact dependency versions, so it is asserted as text
+// and masked in captures; otherwise every Svelte or Vite patch fails all baselines.
+const credit = `Built with Bootstrap ${installed('bootstrap')}, Svelte ${installed('svelte')} and Vite ${installed('vite')}.`;
+
 test.beforeAll(async ({ browser }, testInfo) => {
   if (testInfo.config.updateSnapshots !== 'none') {
     expect(
@@ -47,7 +53,10 @@ for (const { theme, scheme } of themeSchemes) {
         audit.external,
         'Screenshots use deterministic simulation with no live calls',
       ).toHaveLength(0);
+      const stackCredit = page.getByText(credit, { exact: true });
+      await expect(stackCredit).toBeVisible();
       await expect(page).toHaveScreenshot(`${theme.id}-${scheme}-${view}.png`, {
+        mask: [stackCredit],
         fullPage: true,
         animations: 'disabled',
         caret: 'hide',
