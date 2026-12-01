@@ -302,11 +302,11 @@ separate approval; implementation does not authorize them:
    deploys only after a push to `main`.
    Fork/Dependabot status verification is outside the maintainer-approved
    launch scope. Changes to these settings remain external work.
-3. Automated maintenance drafts need permission for Actions to create pull
-   requests. The maintainer excluded enabling that permission from this launch;
-   hosted update checks still run. Keep the weekly workflow's write permissions
-   limited to contents and pull requests. No bot PAT, external service credential
-   or change to local Git identity is required.
+3. Actions may not create or approve pull requests, and the maintainer keeps
+   that setting off. Weekly maintenance pushes a branch and opens an issue
+   instead; its write permissions are limited to contents and issues. No bot
+   PAT, external service credential or change to local Git identity is
+   required.
 
 ## Prelaunch deployment evidence
 
@@ -433,9 +433,9 @@ versions, including alpha/beta/rc releases, compares
 them using SemVer precedence, and selects only a version greater than the
 current pin. This avoids relying on Dependabot to discover a prerelease from
 a default-version range. It never selects Bootstrap 5 or downgrades the pin.
-An upgrade draft changes only `package.json`, `package-lock.json`, the
+An upgrade branch changes only `package.json`, `package-lock.json`, the
 Bootstrap log and a pending feature-map review note. Lockfile generation
-disables lifecycle scripts. The draft explicitly requires token/component
+disables lifecycle scripts. Its issue explicitly requires token/component
 review, the CSS footprint, targeted manual review of affected components,
 themes and viewports, and passing three-job CI with the 34 browser cases
 before merge.
@@ -453,13 +453,13 @@ and their `UPSTREAM.md` provenance. Public upstream author credits, attribution
 and legal notices may remain. The script fetches both files before writing,
 bounds response sizes and timeouts, refuses symlink destinations and fails if
 the expected licence format changes.
-An update opens a dedicated draft with only those paths staged.
+An update pushes a dedicated branch with only those paths staged.
 
 Maintenance uses branches identified by the upstream content digest or exact
-Bootstrap version and leaves an existing open draft
-untouched. It never force-pushes or merges. A draft created with the default
-`GITHUB_TOKEN` does not trigger another workflow automatically; a maintainer
-must dispatch `CI` on its branch, review the trusted privacy result and mark
-it ready. No actual maintenance PR is opened during implementation. The PR
+Bootstrap version. Each branch gets one issue with the review checklist and a
+link to open its pull request. A later run leaves an existing branch, and any
+issue or pull request with the same title, untouched, so a closed issue is not
+reopened. It never force-pushes or merges. Because the maintainer opens the
+pull request, CI and the trusted privacy check run on it as usual. The PR
 template records Bootstrap-first questions, accessibility, static/privacy
 constraints, docs, validation results and intended screenshot baseline changes.
