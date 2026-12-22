@@ -57,10 +57,11 @@ copying only the exact needed, reviewed actuals into their baselines. Local
 baseline updates must use the pinned Playwright container and satisfy the
 existing `updateSnapshots` guards. Host-generated baselines are refused.
 
-Screenshot projects fix font subpixel positioning and Skia's runtime CPU path;
-functional projects retain normal rendering. The font setting addresses a
-reproduced fresh-load/reload metric difference. Cross-host curve rasterization
-can still vary slightly; comparisons use the approved colour tolerance below.
+Screenshot projects fix font subpixel positioning and Skia's runtime CPU path
+and disable partial rasterization. Functional projects retain normal rendering.
+The font setting addresses a reproduced fresh-load/reload metric difference.
+Cross-host curve rasterization can still vary slightly. Comparisons use the
+approved colour tolerance below.
 
 ## Screenshot comparison and review
 
@@ -403,8 +404,10 @@ Verified on 2026-10-22:
 - Required checks, strict up-to-date branches and administrator enforcement
   remain enabled on `main`; force pushes and deletion remain disabled.
 
-M5 remains open until the maintainer supplies publication links. The
-[roadmap checklist](roadmap.md#launch-checklist) tracks that remaining item.
+The maintainer published [Show & Tell](https://github.com/orgs/twbs/discussions/43152)
+and [linked both reports](https://github.com/twbs/bootstrap/discussions/43152#discussioncomment-19131029)
+on launch day. Those links complete M5 in the
+[roadmap checklist](roadmap.md#launch-checklist).
 
 ## Svelte 5.57.3 review
 
@@ -453,6 +456,36 @@ by 26 in Nebuchadnezzar and by 17 in both Tideline schemes. The other four
 keep their dimensions. Both reviews use the same fixed clock, seed, footer
 fixture and comparator. Local captures use the guarded container path.
 The other 384 optional images retain their historical provenance.
+
+### Footer repaint investigation
+
+The first attempts of [run 51104797501](https://github.com/BVisagie/dayframe-dashboard/actions/runs/51104797501/attempts/1)
+and [run 51115321324](https://github.com/BVisagie/dayframe-dashboard/actions/runs/51115321324/attempts/1)
+on PR #44 produced identical Weather screenshots and difference images. Both traces
+show a stable capture. Playwright counted one pixel at (356, 711), beside
+the footer credit. Both reruns passed without changes.
+
+In the pinned Resolute image, the installed credit ended at x=356 and the
+fixed credit ended at x=352. With partial rasterization, two pixels of the
+old full stop could remain at x=356, y=710–711. The Weather baseline had
+those pixels. Repainting the footer cleared them. Disabling partial
+rasterization produced the exact clean image from both CI failures.
+
+On 22 December 2026 the screenshot projects added `--disable-partial-raster`
+to repaint whole tiles. Two Default light 1280×720 DPR 1 baselines changed
+after visual and trace review in the pinned container with the update guards
+enabled.
+
+- Weather clears the old glyph. Of 21 raw pixel differences, only the one at
+  (356, 711) counted against the comparison.
+- Calendar captures the same full repaint. Six edge pixels changed near the
+  date controls. Only the date field corner at (818, 91) counted, with RGB
+  differences of 3, 1 and 1.
+
+Five independent captures of each view matched its new image byte for byte.
+Five runs of all 16 required screenshots then passed (80 comparisons). The
+other 14 baselines, image dimensions, application code, credit assertion,
+comparison settings and zero retries are unchanged.
 
 ## Weekly maintenance
 

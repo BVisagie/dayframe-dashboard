@@ -531,8 +531,9 @@ and 2. Required CI selects 1280×720 and 390×844 at DPR 1.
     pinned container for consistent fonts. Existing projects retain the full
     view × theme × scheme × standard viewport matrix for optional local use;
   - browser tests run against the production build;
-  - screenshot projects fix font positioning and Skia's CPU path; functional
-    projects keep normal browser rendering. The explicitly approved colour
+  - screenshot projects fix font positioning and Skia's CPU path and disable
+    partial rasterization to keep the footer repaint consistent. Functional projects
+    keep normal browser rendering. The explicitly approved colour
     threshold is `0.005` with `maxDiffPixels: 0` and the existing antialiasing
     heuristic. Tiny colour differences may pass; counted pixels beyond the
     tolerance and image-dimension changes fail. This is not exact pixel
@@ -603,16 +604,16 @@ after checking the diff and passing CI. Force pushes and branch deletion are
 disabled. Revisit mandatory approvals when another reviewer joins.
 
 On 2026-10-22, the maintainer approved enabling indexing, deploying the launch
-build and completing the release record. The maintainer will publish the
-announcement and upstream feedback. Maintenance draft permission changes,
+build and completing the release record. The maintainer published the
+announcement and upstream feedback that day. Maintenance draft permission changes,
 fork/Dependabot verification and recovery of historical scan evidence were
 removed from this launch's scope. Existing CI, privacy and deployment gates
 remain required. See the [launch record](ci.md#public-launch).
 
 ### Launch checklist
 
-Verified on 2026-10-22 against launch commit `8358b7e`. Five of six items are
-complete; publication belongs to the maintainer and remains pending.
+All six items are complete. Deployment was verified on 2026-10-22 against
+launch commit `8358b7e`. The publication links were verified on 2026-12-22.
 
 - [x] README has dedicated showcase screenshots, a live link and a short tour
       of all three themes and five views.
@@ -633,10 +634,12 @@ complete; publication belongs to the maintainer and remains pending.
       checks, an up-to-date branch and resolved conversations, with administrator
       enforcement and no force pushes or deletion. Pages still deploys only from
       `main` over HTTPS.
-- [ ] Publish the prepared
-      [Show & Tell announcement](plans/upstream-feedback.md#show--tell-launch-draft)
-      and upstream findings. The maintainer owns publication and will supply the
-      resulting links. The drafts remain available for that work.
+- [x] The maintainer published the [Show & Tell announcement](https://github.com/orgs/twbs/discussions/43152)
+      and [confirmed both reports](https://github.com/twbs/bootstrap/discussions/43152#discussioncomment-19131029)
+      on 2026-10-22. See the [nav overflow issue](https://github.com/twbs/bootstrap/issues/43162)
+      and [surface discussion](https://github.com/orgs/twbs/discussions/43163).
+      The [alpha.2 follow-up drafts](plans/upstream-feedback.md#show--tell-launch-draft)
+      are available for maintainer review.
 
 Hosted [weekly maintenance run `39766411779`](https://github.com/BVisagie/dayframe-dashboard/actions/runs/39766411779)
 passed both jobs: the skill bytes match upstream and the Bootstrap pin is
@@ -663,9 +666,8 @@ Indexing and deployment were approved on 2026-10-22. The release procedure is:
    publication and Pages deployment. Verify the live HTML says `index, follow`
    and `robots.txt` says `User-agent: *` and `Allow: /`, with HTTP 200 over HTTPS.
    Record the commit and run URLs and check off indexing only after that proof.
-4. Hand publication to the maintainer, who will post the announcement and
-   feedback and supply the resulting links. M5 stays open until the remaining
-   checklist item has its evidence.
+4. The maintainer publishes the announcement and feedback. Record the
+   public links in the checklist to complete M5.
 
 To restore the prelaunch crawl policy, set the variable to `false` and deliver
 another checked main push through the same deployment gate. Changing the
@@ -704,7 +706,7 @@ policy.
 | Layout and themes      | Default, Nebuchadnezzar and Tideline; historical reviewed 400-image set passed at `8c58cba`; all six desktop dimensions fit without lowering the root floor  | Three-job CI and targeted manual review of affected themes and viewports                    |
 | Sources                | Allowed live adapters, caching, fallbacks, backoff and default ten-second deadlines; hosted adapter checks passed                                            | No real account connections are needed                                                      |
 | Bootstrap tracking     | Exact `6.0.0-alpha.2` pin, lens, About panel, gap log, measured app CSS footprint and hosted maintenance checks at `989c971`                                 | Maintenance updates arrive as a branch and an issue; the maintainer opens the PR            |
-| Privacy and deployment | Public repository; indexed Pages launch, full-history scans and exact-SHA status at `8358b7e`; live artifact match, HTTPS and branch protection verified     | Publication belongs to the maintainer; M5 remains open until publication links are recorded |
+| Privacy and deployment | Public repository; indexed Pages launch, full-history scans and exact-SHA status at `8358b7e`; live artifact match, HTTPS and branch protection verified     | M5 complete. See the [launch checklist](#launch-checklist) for publication links.          |
 
 Milestone completion requires the proof in each definition below. Implemented
 code and local fitting checks do not complete pending CI, privacy or launch work.

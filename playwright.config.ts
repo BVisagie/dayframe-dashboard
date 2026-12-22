@@ -46,10 +46,10 @@ export default defineConfig({
         browserName: 'chromium' as const,
         viewport,
         deviceScaleFactor,
-        // Pin font positioning and Skia runtime optimization for consistent captures.
+        // Repaint whole tiles so replacing the footer credit leaves no old glyphs.
         // Functional projects retain the browser's normal rendering settings.
         launchOptions: {
-          args: ['--disable-font-subpixel-positioning', '--disable-skia-runtime-opts'],
+          args: ['--disable-font-subpixel-positioning', '--disable-skia-runtime-opts', '--disable-partial-raster'],
         },
       },
     }))),
