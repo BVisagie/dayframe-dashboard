@@ -19,18 +19,18 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
-      pull-requests: write
+      issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26.13.0'
       - id: sync
         run: node scripts/sync-skill.mjs
-      - name: Open a dedicated skill update draft
+      - name: Push a dedicated skill update branch and issue
         if: steps.sync.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -43,13 +43,13 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
-      pull-requests: write
+      issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26.13.0'
       - id: release
@@ -59,7 +59,7 @@ jobs:
         env:
           BOOTSTRAP_CANDIDATE: ${{ steps.release.outputs.version }}
         run: npm install --package-lock-only --ignore-scripts --save-exact "bootstrap@$BOOTSTRAP_CANDIDATE"
-      - name: Record required Bootstrap review and open a dedicated draft
+      - name: Record required Bootstrap review and open a dedicated branch and issue
         if: steps.release.outputs.version != ''
         env:
           GH_TOKEN: ${{ github.token }}
