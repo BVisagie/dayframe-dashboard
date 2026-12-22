@@ -14,33 +14,33 @@
     "showcase": "npm run build && node scripts/showcase.mjs"
   },
   "dependencies": {
-    "@floating-ui/dom": "1.8.0",
-    "@fontsource-variable/atkinson-hyperlegible-mono": "5.3.0",
-    "@fontsource-variable/atkinson-hyperlegible-next": "5.3.0",
-    "@fontsource-variable/geist": "5.3.0",
-    "@fontsource-variable/geist-mono": "5.3.0",
-    "@fontsource-variable/martian-mono": "5.3.0",
+    "@floating-ui/dom": "1.8.1",
+    "@fontsource-variable/atkinson-hyperlegible-mono": "5.3.1",
+    "@fontsource-variable/atkinson-hyperlegible-next": "5.3.1",
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/geist-mono": "5.3.1",
+    "@fontsource-variable/martian-mono": "5.3.1",
     "bootstrap": "6.0.0-alpha.2",
     "bootstrap-icons": "1.13.2",
-    "svelte": "5.60.2",
-    "vanilla-calendar-pro": "3.4.2"
+    "svelte": "5.63.0",
+    "vanilla-calendar-pro": "3.4.3"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.64.1",
-    "@sveltejs/vite-plugin-svelte": "7.3.3",
-    "@types/node": "26.6.11",
-    "@typescript/native": "npm:typescript@7.0.2",
-    "eslint": "10.16.0",
-    "globals": "17.15.0",
+    "@sveltejs/vite-plugin-svelte": "7.4.0",
+    "@types/node": "26.6.12",
+    "@typescript/native": "npm:typescript@7.1.2",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
     "lightningcss": "1.33.0",
-    "postcss": "8.5.34",
-    "prettier": "3.10.2",
+    "postcss": "8.5.35",
+    "prettier": "3.10.3",
     "prettier-plugin-svelte": "4.2.0",
-    "sass": "1.108.2",
-    "svelte-check": "4.7.9",
+    "sass": "1.109.0",
+    "svelte-check": "4.8.2",
     "typescript": "npm:@typescript/typescript6@6.0.2",
-    "vite": "8.4.1"
+    "vite": "8.4.5"
   }
 }

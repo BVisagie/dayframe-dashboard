@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { onMount, tick, untrack } from 'svelte';
   import type {
     Settings as SettingsType,
@@ -702,7 +703,10 @@
   ></svelte:head
 >
 
-<div class="dashboard-shell d-flex flex-column" use:lens={settings.lens}>
+<div
+  class="dashboard-shell d-flex flex-column"
+  {@attach fromAction(lens, () => settings.lens)}
+>
   <a href="#main" class="visually-hidden-focusable">Skip to dashboard</a>
   <header class="navbar gap-3 md:column-gap-6 mb-4" data-bs-component="navbar">
     <a
@@ -719,15 +723,14 @@
     <div class="w-100 order-last md:d-contents">
       <nav
         aria-label="Dashboard views"
-        use:navOverflow
-        use:viewNavigation
+        {@attach fromAction(navOverflow)}
+        {@attach fromAction(viewNavigation)}
         data-bs-component="nav-overflow"
       >
         <ul class="nav nav-pills gap-1" data-bs-component="tab">
           {#each views as item, i}<li class="nav-item">
               <button
-                class="nav-link"
-                class:active={startView === item.id}
+                class={['nav-link', startView === item.id && 'active']}
                 id={`tab-${item.id}`}
                 data-bs-target={`#view-${item.id}`}
                 aria-controls={`view-${item.id}`}
@@ -736,7 +739,7 @@
                 aria-keyshortcuts={settings.keyboardShortcuts
                   ? `${i + 1} ${item.key}`
                   : undefined}
-                use:tab
+                {@attach fromAction(tab)}
                 bind:this={triggers[item.id]}
                 ><Icon name={item.icon} /><span>{item.name}</span
                 >{#if settings.keyboardShortcuts}<kbd
@@ -791,7 +794,7 @@
         <div class="position-relative">
           <button
             class="btn btn-outline theme-secondary"
-            use:menu
+            {@attach fromAction(menu)}
             data-bs-toggle="menu"
             data-bs-placement="bottom-end"
             aria-label="Choose theme"
@@ -801,8 +804,7 @@
           <div class="menu" data-bs-component="menu">
             <h6 class="menu-header">Theme</h6>
             {#each themes as theme (theme.id)}<button
-                class="menu-item"
-                class:selected={settings.theme === theme.id}
+                class={['menu-item', settings.theme === theme.id && 'selected']}
                 aria-current={settings.theme === theme.id ? 'true' : undefined}
                 onclick={() => changeSettings({ theme: theme.id })}
                 ><svg
@@ -830,8 +832,7 @@
             <hr class="menu-divider" />
             <h6 class="menu-header">Colour scheme</h6>
             {#each schemes as scheme (scheme.id)}<button
-                class="menu-item"
-                class:selected={settings.scheme === scheme.id}
+                class={['menu-item', settings.scheme === scheme.id && 'selected']}
                 aria-pressed={settings.scheme === scheme.id}
                 onclick={() => changeSettings({ scheme: scheme.id })}
                 >{scheme.label}<Icon
@@ -843,9 +844,9 @@
         </div>
         <button
           class="btn btn-outline theme-secondary"
-          use:tooltip={{
+          {@attach fromAction(tooltip, () => ({
             title: settings.keyboardShortcuts ? 'Settings (,)' : 'Settings',
-          }}
+          }))}
           onclick={() => openSettings()}
           bind:this={settingsTrigger}
           aria-label="Open settings"><Icon name="sliders" /></button
@@ -879,9 +880,7 @@
          height left between the navbar and the footer. -->
     <div class="tab-content flex-grow-1 d-grid">
       <section
-        class="tab-pane"
-        class:active={startView === 'summary'}
-        class:show={startView === 'summary'}
+        class={['tab-pane', startView === 'summary' && 'active show']}
         id="view-summary"
         aria-labelledby="tab-summary"
       >
@@ -1101,12 +1100,11 @@
             >
             <Panel title="Agent capacity" class="summary-agents"
               ><div
-                class:fit-rows={fitting}
-                use:fitRows={{
+                {@attach fromAction(fitRows, () => ({
                   enabled: fitting,
                   items: ':scope > .grid > *',
                   onfit: (count) => (fittedAgents = count),
-                }}
+                }))}
               >
                 <div class="grid" style="--gap: 0 1.5rem">
                   {#each simulation.agents.slice(0, fitting ? simulation.agents.length : summaryAgentCount) as agent (agent.id)}<div
@@ -1150,12 +1148,11 @@
             <Panel title="Across your feeds" kind="quiet" class="summary-feeds"
               >{#if summaryStories.length}<ul
                   class="list-group list-group-flush"
-                  class:fit-rows={fitting}
                   data-bs-component="list-group"
-                  use:fitRows={{
+                  {@attach fromAction(fitRows, () => ({
                     enabled: fitting,
                     onfit: () => {},
-                  }}
+                  }))}
                 >
                   {#each summaryStories as story (story.id)}<StoryRow
                       {story}
@@ -1175,9 +1172,7 @@
         {/if}
       </section>
       <section
-        class="tab-pane"
-        class:active={startView === 'agents'}
-        class:show={startView === 'agents'}
+        class={['tab-pane', startView === 'agents' && 'active show']}
         id="view-agents"
         aria-labelledby="tab-agents"
       >
@@ -1192,9 +1187,7 @@
         {/if}
       </section>
       <section
-        class="tab-pane"
-        class:active={startView === 'calendar'}
-        class:show={startView === 'calendar'}
+        class={['tab-pane', startView === 'calendar' && 'active show']}
         id="view-calendar"
         aria-labelledby="tab-calendar"
       >
@@ -1209,9 +1202,7 @@
         {/if}
       </section>
       <section
-        class="tab-pane"
-        class:active={startView === 'weather'}
-        class:show={startView === 'weather'}
+        class={['tab-pane', startView === 'weather' && 'active show']}
         id="view-weather"
         aria-labelledby="tab-weather"
       >
@@ -1228,9 +1219,7 @@
         {/if}
       </section>
       <section
-        class="tab-pane"
-        class:active={startView === 'feeds'}
-        class:show={startView === 'feeds'}
+        class={['tab-pane', startView === 'feeds' && 'active show']}
         id="view-feeds"
         aria-labelledby="tab-feeds"
       >
@@ -1300,16 +1289,17 @@
     onlens={() => changeSettings({ lens: !settings.lens })}
   />{/if}
 <div class="toast-container" aria-live="polite">
-  {#if toastReminder}{#key toastReminder.id}{@const event = toastReminder}
+  {#if toastReminder}{#key toastReminder.id}
+      {const event = $derived(toastReminder)}
       <div
         class="toast"
-        use:toast={{
+        {@attach fromAction(toast, () => ({
           autohide: true,
           delay: 12000,
           onhide: restoreReminderFocus,
           onhidden: () =>
             (dismissedReminders = [...dismissedReminders, event.id]),
-        }}
+        }))}
         data-bs-component="toast"
         role="status"
         aria-atomic="true"

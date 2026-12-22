@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { untrack } from 'svelte';
   import type { CalendarEvent, Settings } from '../lib/types';
   import { datepicker, settingsDialog } from '../lib/bootstrap';
@@ -127,7 +128,7 @@
   }
 </script>
 
-<div class="grid" class:compact-calendar={compact} class:h-100={fill}>
+<div class={['grid', compact && 'compact-calendar', fill && 'h-100']}>
   <Panel
     title={formatDate(month, settings.locale, {
       month: 'long',
@@ -170,13 +171,13 @@
             id="jump-date"
             class="form-ghost font-tabular-nums"
             size="10"
-            use:datepicker={{
-              placement: 'auto',
+            {@attach fromAction(datepicker, () => ({
+              placement: 'auto' as const,
               selectedDates: [selected],
               locale: settings.locale,
               firstWeekday: settings.firstDay,
-            }}
-            use:pickerChange
+            }))}
+            {@attach fromAction(pickerChange)}
             aria-label="Jump to a date"
             placeholder="Choose date"
             readonly
@@ -195,17 +196,18 @@
       <!-- Event titles sit over the day button rather than inside it, so the
            button's visible text stays within its name (WCAG 2.5.3); they
            repeat the agenda and ignore the pointer. -->
-      {#each days as day}{@const date = dateKey(day)}{@const dayEvents =
-          sortForDay(eventsOn(date))}{@const count =
-          dayEvents.length}{@const titled =
-          !compact && count > 0 && day.getMonth() === month.getMonth()}
+      {#each days as day}
+        {const date = $derived(dateKey(day))}
+        {const dayEvents = $derived(sortForDay(eventsOn(date)))}
+        {const count = $derived(dayEvents.length)}
+        {const titled = $derived(!compact && count > 0 && day.getMonth() === month.getMonth())}
         <div class="position-relative d-flex min-w-0">
           <button
             class={dayClass(day, date)}
             aria-pressed={selected === date}
             aria-label={`${formatDate(day, settings.locale, { dateStyle: 'full' })}, ${count} ${count === 1 ? 'event' : 'events'}`}
             onclick={() => chooseDate(date)}
-            ><span class:fw-bold={date === today} class="font-tabular-nums"
+            ><span class={['font-tabular-nums', date === today && 'fw-bold']}
               >{day.getDate()}</span
             >{#if count}<span
                 class={`d-flex gap-1 ${titled ? 'lg:d-none' : ''}`}
@@ -252,12 +254,11 @@
          region, so the region shrinks to make room for it. -->
     <div
       class="vstack"
-      class:fit-rows={fill}
-      use:fitRows={{
+      {@attach fromAction(fitRows, () => ({
         enabled: fill,
         items: '.agenda-list > li, .later-list > li',
         onfit: (count) => (fittedDay = count),
-      }}
+      }))}
     >
       <Agenda
         events={eventsOn(selected)}
@@ -303,7 +304,7 @@
 </div>
 {#if fullAgenda}
   <dialog
-    use:settingsDialog
+    {@attach fromAction(settingsDialog)}
     onclose={() => (fullAgenda = false)}
     aria-labelledby="full-agenda-title"
     data-bs-component={small ? 'drawer' : 'dialog'}

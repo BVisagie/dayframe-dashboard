@@ -18,7 +18,7 @@ type Plugin = { dispose(): void };
 type Factory = new (node: HTMLElement, config?: never) => Plugin;
 function attach(
   PluginClass: Factory,
-): Action<HTMLElement, Record<string, unknown> | undefined> {
+): Action<HTMLElement, Record<string, unknown> | void> {
   return (node, config) => {
     const plugin = new PluginClass(node, config as never);
     return {
@@ -29,7 +29,7 @@ function attach(
   };
 }
 export const menu = attach(Menu as Factory);
-export const navOverflow: Action<HTMLElement> = (node) => {
+export const navOverflow: Action<HTMLElement, void> = (node) => {
   const plugin = new NavOverflow(node);
   let frame = 0;
   // Refresh clones when Svelte changes original state or shortcuts, without observing
@@ -195,7 +195,7 @@ export const toast: Action<HTMLElement, ToastOptions> = (
   };
 };
 
-export const settingsDialog: Action<HTMLDialogElement> = (node) => {
+export const settingsDialog: Action<HTMLDialogElement, void> = (node) => {
   const small = matchMedia('(max-width: 43rem)').matches;
   const instant = matchMedia('(prefers-reduced-motion: reduce)').matches;
   node.className = small

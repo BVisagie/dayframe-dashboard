@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import { onMount } from 'svelte';
   import type { Settings, Location } from '../lib/types';
   import { themes, getTheme, themeSchema } from '../themes/registry';
@@ -137,7 +138,7 @@
 </script>
 
 <dialog
-  use:settingsDialog
+  {@attach fromAction(settingsDialog)}
   {onclose}
   aria-labelledby="settings-title"
   data-bs-component={small ? 'drawer' : 'dialog'}
@@ -165,7 +166,7 @@
         data-bs-component="nav"
       >
         {#each sections as section, i}<button
-            use:tab
+            {@attach fromAction(tab)}
             class={`nav-link justify-content-start ${i === 0 ? 'active' : ''}`}
             id={`settings-tab-${i}`}
             data-bs-toggle="tab"
@@ -285,7 +286,7 @@
                 >
                 <div
                   class="form-range"
-                  use:range={settings.scale}
+                  {@attach fromAction(range, () => settings.scale)}
                   data-bs-component="range"
                 >
                   <input
@@ -489,8 +490,8 @@
                     class="btn btn-outline theme-secondary"
                     type="button"
                     data-bs-toggle="combobox"
-                    use:combobox
-                    use:selectedCity
+                    {@attach fromAction(combobox)}
+                    {@attach fromAction(selectedCity)}
                     aria-label="Choose a city"
                     ><span class="combobox-value">Choose a city</span><Icon
                       name="chevron-down"

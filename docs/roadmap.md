@@ -125,10 +125,10 @@ needs neither custom multi-value entry nor a wider `dialog-2xl`. `stepper` could
 - **Svelte 5.** Templates are plain HTML, so Bootstrap's markup and classes read
   exactly as they do in Bootstrap's documentation. Runes update only what
   changes, which suits a live dashboard, and the compiled output is small.
-- **Bootstrap's JavaScript through Svelte actions.** Each plugin attaches with
-  `use:` to the element it enhances, for example `use:menu` or
-  `use:datepicker`. Svelte owns application state; Bootstrap owns component
-  behaviour.
+- **Bootstrap's JavaScript through Svelte actions.** Svelte’s `fromAction` adapter
+  attaches each action to the element it enhances, for example
+  `{@attach fromAction(menu)}`. A callback supplies reactive options. Svelte
+  owns state and teardown, and Bootstrap owns component behaviour.
 - **Vite.** Builds the static site and compiles Bootstrap through its Sass
   module API. Bootstrap is configured with Sass module options, not by
   overriding its compiled CSS.

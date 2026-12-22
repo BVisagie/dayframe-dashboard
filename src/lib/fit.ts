@@ -29,6 +29,8 @@ export const fitRows: Action<HTMLElement, FitOptions> = (node, initial) => {
   let reported = -1;
   let frame = 0;
 
+  // Toggle only our own class so a resize preserves the lens target.
+  node.classList.toggle('fit-rows', initial.enabled);
   const items = () =>
     Array.from(
       node.querySelectorAll<HTMLElement>(options.items ?? ':scope > *'),
@@ -83,11 +85,13 @@ export const fitRows: Action<HTMLElement, FitOptions> = (node, initial) => {
 
   return {
     update(next) {
+      node.classList.toggle('fit-rows', next.enabled);
       options = next;
       reported = -1;
       measure();
     },
     destroy() {
+      node.classList.remove('fit-rows');
       cancelAnimationFrame(frame);
       resize.disconnect();
       mutations.disconnect();

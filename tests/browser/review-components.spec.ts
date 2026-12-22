@@ -33,6 +33,26 @@ test('selected calendar days and lens-marked buttons retain the Bootstrap keyboa
   await expectBootstrapFocusRing(inspected);
 });
 
+test('feed filters preserve the lens and active tab across responsive layouts', async ({ page }) => {
+  await visit(page, { view: 'feeds', lens: '1' });
+  const list = page.locator('#view-feeds .list-group').first();
+  const filter = page.getByRole('button', { name: 'Technology', exact: true });
+  await page.keyboard.press('Tab');
+  await filter.focus();
+  await expectBootstrapFocusRing(filter);
+  await filter.press('Enter');
+  await expect(filter).toHaveAttribute('aria-pressed', 'true');
+  for (const width of [1024, 1280]) {
+    await page.setViewportSize({ width, height: 768 });
+    if (width === 1024) await expect(list).not.toHaveClass(/fit-rows/);
+    else await expect(list).toHaveClass(/fit-rows/);
+    await expect(list).toHaveClass(/lens-target/);
+    await expect(list.locator(':scope > .lens-label')).toHaveCount(1);
+    await expect(page.locator('#view-feeds')).toHaveClass(/active/);
+    await expect(page.locator('#tab-feeds')).toHaveAttribute('aria-selected', 'true');
+  }
+});
+
 test('the selected theme keeps a visible check icon under forced colours', async ({
   page,
 }) => {
