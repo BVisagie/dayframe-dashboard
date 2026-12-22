@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '26.13.0'
+          node-version: '26.15.1'
       - name: Fetch candidate and complete repository history as passive data
         env:
           GH_TOKEN: ${{ github.token }}
@@ -50,7 +50,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '26.13.0'
+          node-version: '26.15.1'
       - name: Publish a status on the exact candidate commit
         env:
           GH_TOKEN: ${{ github.token }}
@@ -76,7 +76,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '26.13.0'
+          node-version: '26.15.1'
       - env:
           GH_TOKEN: ${{ github.token }}
         run: node .github/scripts/deploy-gate.mjs
@@ -104,7 +104,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '26.13.0'
+          node-version: '26.15.1'
       # Recheck after acquiring the deployment lock to reject an obsolete run.
       - env:
           GH_TOKEN: ${{ github.token }}

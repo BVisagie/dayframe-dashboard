@@ -160,12 +160,12 @@ inspection labels survive layout changes.
 | Dependency                                                                                             | Selected release                   |
 | ------------------------------------------------------------------------------------------------------ | ---------------------------------- |
 | [checkout](https://github.com/actions/checkout/releases/tag/v7.0.1)                                    | 7.0.1                              |
-| [setup-node](https://github.com/actions/setup-node/releases/tag/v7.1.0)                                | 7.1.0                              |
+| [setup-node](https://github.com/actions/setup-node/releases/tag/v7.2.0)                                | 7.2.0                              |
 | [upload-artifact](https://github.com/actions/upload-artifact/releases/tag/v7.0.2)                      | 7.0.2                              |
 | [download-artifact](https://github.com/actions/download-artifact/releases/tag/v8.0.2)                  | 8.0.2                              |
 | [upload-pages-artifact](https://github.com/actions/upload-pages-artifact/releases/tag/v5.0.0)          | 5.0.0                              |
 | [deploy-pages](https://github.com/actions/deploy-pages/releases/tag/v5.0.1)                            | 5.0.1                              |
-| [Node](https://github.com/nodejs/node/releases/tag/v26.13.0)                                           | 26.13.0                            |
+| [Node](https://github.com/nodejs/node/releases/tag/v26.15.1)                                           | 26.15.1                            |
 | [Hosted runner](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2604-Readme.md) | Ubuntu 26.04 GA, x64               |
 | [Playwright container](https://playwright.dev/docs/docker)                                             | 1.66.1-resolute, pinned OCI digest |
 | [Gitleaks](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1)                                  | 8.30.1, pinned OCI digest          |
