@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import type { Story } from '../lib/types';
   import { themes, getTheme } from '../themes/registry';
   import { settingsDialog, bootstrapDocs } from '../lib/bootstrap';
@@ -69,7 +70,7 @@
 </script>
 
 <dialog
-  use:settingsDialog
+  {@attach fromAction(settingsDialog)}
   {onclose}
   aria-labelledby="about-title"
   style="--dialog-width: 46rem"

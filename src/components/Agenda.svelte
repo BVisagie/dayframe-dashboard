@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import type { CalendarEvent } from '../lib/types';
   import { popover } from '../lib/bootstrap';
   import { calendarRole, sortForDay } from '../lib/calendar';
@@ -48,9 +49,8 @@
 
 <ul
   class="list-group list-group-flush agenda-list"
-  class:fit-rows={fit}
   data-bs-component="list-group"
-  use:fitRows={{ enabled: fit, onfit: (count) => (fitted = count) }}
+  {@attach fromAction(fitRows, () => ({ enabled: fit, onfit: (count) => (fitted = count) }))}
 >
   {#each fit || visible !== undefined ? ordered : ordered.slice(0, max) as event (event.id)}
     <li class="list-group-item px-0">
@@ -68,13 +68,13 @@
         <div class="flex-grow-1 min-w-0">
           <button
             class="btn btn-link p-0 text-start fw-medium"
-            use:popover={{
+            {@attach fromAction(popover, () => ({
               title: event.title,
               content: `${event.description} ${event.location}. ${event.attendees.join(', ')}`,
               trigger: 'click',
               placement: 'auto',
               container: 'body',
-            }}
+            }))}
             data-bs-component="popover"
             aria-label={`Details for ${event.title}`}>{event.title}</button
           >

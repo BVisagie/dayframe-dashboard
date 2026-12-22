@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import type { Weather, SourceStatus, Settings } from '../lib/types';
   import {
     degrees,
@@ -214,8 +215,7 @@
         >{/if}
     </p>
     {#if days.length}<div
-        class:fit-rows={fit}
-        use:fitRows={{ enabled: fit, items: 'tbody > tr', onfit: () => {} }}
+        {@attach fromAction(fitRows, () => ({ enabled: fit, items: 'tbody > tr', onfit: () => {} }))}
       >
         <DayTable
           {days}

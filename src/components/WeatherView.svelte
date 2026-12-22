@@ -44,7 +44,7 @@
   });
 </script>
 
-<div class="vstack gap-5" class:h-100={fill}>
+<div class={['vstack gap-5', fill && 'h-100']}>
   <Panel title="Seven-day forecast" class="flex-grow-1"
     ><WeatherPanel
       {weather}
@@ -82,7 +82,7 @@
           aria-label="Hourly forecast pages"
         >
           <ul class="pagination pagination-sm mb-0">
-            <li class="page-item" class:disabled={hourPage === 0}>
+            <li class={['page-item', hourPage === 0 && 'disabled']}>
               <button
                 class="page-link"
                 aria-label="Previous hours"
@@ -91,11 +91,11 @@
               >
             </li>
             {#each { length: hourPages }, page (page)}
-              {@const start = formatHour(
+              {const start = $derived(formatHour(
                 weather.hours[page * hourRows]?.time ?? '',
                 settings,
-              )}
-              <li class="page-item" class:active={page === hourPage}>
+              ))}
+              <li class={['page-item', page === hourPage && 'active']}>
                 <button
                   class="page-link font-monospace font-tabular-nums"
                   aria-label={`Hours from ${start}`}
@@ -103,7 +103,7 @@
                   onclick={() => (hourPage = page)}>{start}</button
                 >
               </li>{/each}
-            <li class="page-item" class:disabled={hourPage + 1 >= hourPages}>
+            <li class={['page-item', hourPage + 1 >= hourPages && 'disabled']}>
               <button
                 class="page-link"
                 aria-label="Next hours"

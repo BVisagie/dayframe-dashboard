@@ -1,6 +1,6 @@
 # Dependency audit
 
-Rechecked on 1 December 2026 against public npm metadata, official release/tag
+Package pins rechecked on 22 December 2026 against public npm metadata, official release/tag
 records and container manifests. Ordinary dependencies use current stable
 releases; Bootstrap follows the newest published v6 prerelease. The exact
 package graph is in `package-lock.json`; workflow Actions use full commit SHAs.
@@ -11,39 +11,39 @@ All direct pins were checked against their supported release tracks:
 
 | Package                                           | Pin                                 |
 | ------------------------------------------------- | ----------------------------------- |
-| `@floating-ui/dom`                                | `1.8.0`                             |
-| `@fontsource-variable/atkinson-hyperlegible-mono` | `5.3.0`                             |
-| `@fontsource-variable/atkinson-hyperlegible-next` | `5.3.0`                             |
-| `@fontsource-variable/geist`                      | `5.3.0`                             |
-| `@fontsource-variable/geist-mono`                 | `5.3.0`                             |
-| `@fontsource-variable/martian-mono`               | `5.3.0`                             |
+| `@floating-ui/dom`                                | `1.8.1`                             |
+| `@fontsource-variable/atkinson-hyperlegible-mono` | `5.3.1`                             |
+| `@fontsource-variable/atkinson-hyperlegible-next` | `5.3.1`                             |
+| `@fontsource-variable/geist`                      | `5.3.1`                             |
+| `@fontsource-variable/geist-mono`                 | `5.3.1`                             |
+| `@fontsource-variable/martian-mono`               | `5.3.1`                             |
 | `bootstrap`                                       | `6.0.0-alpha.2`                     |
 | `bootstrap-icons`                                 | `1.13.2`                            |
-| `svelte`                                          | `5.59.2`                            |
-| `vanilla-calendar-pro`                            | `3.4.2`                             |
+| `svelte`                                          | `5.63.0`                            |
+| `vanilla-calendar-pro`                            | `3.4.3`                             |
 | `@axe-core/playwright`                            | `4.14.1`                            |
 | `@eslint/js`                                      | `10.0.1`                            |
 | `@playwright/test`                                | `1.64.1`                            |
-| `@sveltejs/vite-plugin-svelte`                    | `7.3.2`                             |
-| `@types/node`                                     | `26.6.11`                           |
-| `@typescript/native`                              | `npm:typescript@7.0.2`              |
-| `eslint`                                          | `10.16.0`                           |
-| `globals`                                         | `17.15.0`                           |
+| `@sveltejs/vite-plugin-svelte`                    | `7.4.0`                             |
+| `@types/node`                                     | `26.6.12`                           |
+| `@typescript/native`                              | `npm:typescript@7.1.2`              |
+| `eslint`                                          | `10.17.0`                           |
+| `globals`                                         | `17.15.1`                           |
 | `lightningcss`                                    | `1.33.0`                            |
-| `postcss`                                         | `8.5.34`                            |
-| `prettier`                                        | `3.10.1`                            |
+| `postcss`                                         | `8.5.35`                            |
+| `prettier`                                        | `3.10.3`                            |
 | `prettier-plugin-svelte`                          | `4.2.0`                             |
-| `sass`                                            | `1.108.2`                           |
-| `svelte-check`                                    | `4.7.9`                             |
+| `sass`                                            | `1.109.0`                           |
+| `svelte-check`                                    | `4.8.2`                             |
 | `typescript`                                      | `npm:@typescript/typescript6@6.0.2` |
-| `vite`                                            | `8.4.0`                             |
+| `vite`                                            | `8.4.5`                             |
 
-TypeScript 7.0.2 supplies `tsc` for tooling checks. Svelte checking retains
-TypeScript API 6.0.3 through the 6.0.2 compatibility facade: TypeScript 7.0
-has no programmatic compiler API, and the current Svelte checker requires
-TypeScript 5 or 6. This uses [Microsoft's documented npm aliases](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6-0),
-with no experimental checker flag or peer override. `npm run check` keeps the
-complete Svelte checker. See [the checker peer metadata](https://registry.npmjs.org/svelte-check/4.7.9).
+TypeScript 7.1.2 supplies the CLI for tooling. Svelte checking uses the
+6.0.2 compatibility facade with the 6.0.3 compiler API through
+[Microsoft’s npm aliases](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6-0).
+[The checker](https://registry.npmjs.org/svelte-check/4.8.2) also accepts 7.1
+as a peer. That path is experimental and needs a separate content mapper
+to include Svelte files. Keep full coverage through the supported 6.x API.
 
 Bootstrap's npm `latest` tag points to v5, so using it would downgrade the
 demonstrator. [Published metadata](https://registry.npmjs.org/bootstrap) confirms
@@ -135,6 +135,23 @@ actual package names.
 Bootstrap 6.0.0-alpha.2 was reserved for its own dedicated upgrade.
 Playwright 1.65 is available but stays at 1.64.1 until it is upgraded with its
 container image and baselines, as described in [CI](ci.md#weekly-maintenance).
+
+## Dependency sweep, 22 December 2026
+
+This sweep incorporates the updates proposed in #30 through #38. It advances
+18 direct pins, including Svelte 5.63.0, Vite 8.4.5, all five local font
+packages and both Bootstrap peers. Sass stays on 1.109.0 because
+[Vite’s peer range](https://registry.npmjs.org/vite/8.4.5) excludes 2.x.
+The compatible transitive refresh and deduplication leave one Playwright core
+shared by axe and the test runner. The lock contains 208 non-root nodes and
+202 distinct package names. A clean install, `npm ls --all`, the full audit
+and the production audit pass without overrides. The separate Playwright
+upgrade pairs the runner and container.
+
+Svelte’s `fromAction` preserves action updates and disposal. The template uses
+class arrays and derived declarations. Initial tab classes still come from the
+untracked start view. The row fitting action toggles only its own class so
+inspection labels survive layout changes.
 
 ## Actions and execution environment
 

@@ -19,8 +19,7 @@
 
 <!-- Cards in a row share its height, so their footers line up. -->
 <div
-  class="grid gap-3"
-  class:h-100={fill}
+  class={['grid gap-3', fill && 'h-100']}
   style:--rows={fill ? Math.ceil(agents.length / 3) : null}
 >
   {#each agents as agent (agent.id)}

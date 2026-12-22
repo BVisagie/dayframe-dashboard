@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { fromAction } from 'svelte/attachments';
   import type { Story, Settings, SourceStatus } from '../lib/types';
   import Panel from './Panel.svelte';
   import Icon from './Icon.svelte';
@@ -80,7 +81,7 @@
   }
 </script>
 
-<div class="grid" class:h-100={fill}>
+<div class={['grid', fill && 'h-100']}>
   <!-- The story list fills its column on desktop; the rail keeps its own height. -->
   <Panel
     title="Latest stories"
@@ -108,14 +109,13 @@
       </div>{/if}
     <ul
       class="list-group list-group-flush"
-      class:fit-rows={fill && filtered.length > 0}
       data-bs-component="list-group"
-      use:fitRows={{
+      {@attach fromAction(fitRows, () => ({
         enabled: fill && filtered.length > 0,
         uniform: true,
         offset: page * pageSize,
         onfit: (count) => (fitted = count),
-      }}
+      }))}
     >
       {#each shown as story (story.id)}<StoryRow
           {story}
@@ -143,7 +143,7 @@
         data-bs-component="pagination"
       >
         <ul class="pagination pagination-sm m-0">
-          <li class="page-item" class:disabled={page === 0}>
+          <li class={['page-item', page === 0 && 'disabled']}>
             <button
               class="page-link"
               disabled={page === 0}
@@ -158,7 +158,7 @@
               >
                 <span class="page-link">…</span>
               </li>
-            {:else}<li class:active={page === index} class="page-item">
+            {:else}<li class={['page-item', page === index && 'active']}>
                 <button
                   class="page-link"
                   aria-current={page === index ? 'page' : undefined}
@@ -167,7 +167,7 @@
                 >
               </li>{/if}
           {/each}
-          <li class="page-item" class:disabled={page + 1 >= pageCount}>
+          <li class={['page-item', page + 1 >= pageCount && 'disabled']}>
             <button
               class="page-link"
               disabled={page + 1 >= pageCount}
