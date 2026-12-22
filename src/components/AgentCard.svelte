@@ -47,7 +47,7 @@
     >{:else}<span class="visually-hidden">{cue.label}</span>{/if}{/snippet}
 
 {#snippet reading(size: string)}<span
-    class={`quota-value fw-semibold lh-1 tabular-nums ${size}`}
+    class={`quota-value fw-semibold lh-1 font-tabular-nums ${size}`}
     ><span class="font-monospace"
       >{formatNumber(limiting.remainingPercent, locale)}%</span
     ><span class={compact || dense ? 'small fw-normal' : 'fs-md fw-normal'}
@@ -137,7 +137,7 @@
                   locale,
                 )}</time
               >
-              <span class="fw-semibold tabular-nums"
+              <span class="fw-semibold font-tabular-nums"
                 >{formatNumber(allowance.remainingPercent, locale)}%</span
               >
             </div>
@@ -167,7 +167,7 @@
         >Updated {formatRelative(agent.updatedAt, now, locale)}</time
       >
       {#if agent.resetCredits !== undefined}<span
-          >Reset credits <strong class="tabular-nums"
+          >Reset credits <strong class="font-tabular-nums"
             >{formatNumber(agent.resetCredits, locale)}</strong
           ></span
         >{/if}

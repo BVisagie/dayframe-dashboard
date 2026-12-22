@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { test, expect, visit, settings, closeSettings, expectView, noHorizontalOverflow } from './fixtures';
 import { themes, views, referenceClock } from './matrix';
@@ -45,7 +46,7 @@ test('all views navigate by controls, letters, numbers and wrapping arrows', { t
 
 test('shortcuts ignore editable controls and modifier combinations', { tag: '@smoke' }, async ({ page }) => {
   await visit(page, { view: 'calendar' });
-  await page.getByLabel('Jump to a date', { exact: true }).focus();
+  await page.getByRole('combobox', { name: 'Jump to a date', exact: true }).focus();
   await page.keyboard.press('w');
   await expectView(page, 'calendar');
   for (const kind of ['input', 'textarea', 'select', 'contenteditable']) {
@@ -394,7 +395,7 @@ test('changing reminder events starts a new timer and disabling reminders dispos
 
 test('calendar changes months, keeps the datepicker input in sync and opens event details', async ({ page }) => {
   await visit(page, { view: 'calendar' });
-  const input = page.getByLabel('Jump to a date', { exact: true });
+  const input = page.getByRole('combobox', { name: 'Jump to a date', exact: true });
   await expect(input).toHaveValue('03/11/2026');
   await expect(page.getByRole('heading', { name: 'November 2026', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Next month', exact: true }).click();
@@ -431,7 +432,7 @@ test('calendar changes months, keeps the datepicker input in sync and opens even
   await expect(agenda).toHaveCount(0);
   await page.setViewportSize({ width: 1280, height: 720 });
   await visit(page, { view: 'calendar' });
-  await page.getByLabel('Jump to a date', { exact: true }).click();
+  await page.getByRole('combobox', { name: 'Jump to a date', exact: true }).click();
   const picker = page.locator('.vc');
   await expect(picker).toBeVisible();
   await expect(picker).toHaveCSS('opacity', '1');
@@ -454,7 +455,7 @@ test('datepicker locale and first weekday follow Settings without losing the sel
   await page.getByRole('button', {
     name: `${await browserDate(page, '2026-11-04', 'en-GB', { dateStyle: 'full' })}, 5 events`, exact: true,
   }).click();
-  const input = page.getByLabel('Jump to a date', { exact: true });
+  const input = page.getByRole('combobox', { name: 'Jump to a date', exact: true });
   const picker = page.locator('.vc');
   await input.click();
   await expect(picker.locator('[data-vc-week-day]')).toHaveText(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']);
@@ -518,7 +519,7 @@ for (const [dateFormat, date] of [
 
 test('datepicker supports keyboard selection and Escape removes it visually and from the accessibility tree', { tag: '@smoke' }, async ({ page }) => {
   await visit(page, { view: 'calendar' });
-  const input = page.getByLabel('Jump to a date', { exact: true });
+  const input = page.getByRole('combobox', { name: 'Jump to a date', exact: true });
   await input.focus();
   const picker = page.locator('.vc');
   await expect(picker).toBeVisible();
@@ -552,6 +553,16 @@ test('datepicker supports keyboard selection and Escape removes it visually and 
   await expect(picker).toHaveCSS('opacity', '0');
   await expect(picker).toHaveAttribute('aria-hidden', 'true');
   await expect(picker).toHaveAttribute('inert', '');
+  await expect(input).toBeFocused();
+  await input.click();
+  const popup = page.getByRole('dialog', { name: 'Jump to a date', exact: true });
+  await expect(input).toHaveAttribute('aria-expanded', 'true');
+  await expect(popup).toBeVisible();
+  await page.keyboard.press('Tab');
+  expect(await popup.evaluate(node => node.contains(document.activeElement))).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(popup).toHaveCount(0);
+  await expect(input).toHaveAttribute('aria-expanded', 'false');
   await expect(input).toBeFocused();
   await expectView(page, 'calendar');
 });
@@ -589,7 +600,7 @@ test('the datepicker stays inside the viewport across themes, scale and resizing
   for (const { width, height, ...overrides } of cases) {
     await page.setViewportSize({ width, height });
     await visit(page, { view: 'calendar', ...overrides });
-    const input = page.getByLabel('Jump to a date', { exact: true });
+    const input = page.getByRole('combobox', { name: 'Jump to a date', exact: true });
     const picker = page.locator('.vc');
     await input.click();
     await expect(picker).toHaveCSS('opacity', '1');
@@ -678,7 +689,8 @@ test('demo disclosure, Bootstrap information and inspection lens remain availabl
   await expect(page.locator('footer')).toContainText('Dayframe is unaffiliated.');
   await page.getByRole('button', { name: 'About Bootstrap', exact: true }).click();
   const about = page.getByRole('dialog', { name: 'Bootstrap, at work', exact: true });
-  await expect(about).toContainText('6.0.0-alpha.1');
+  const bootstrap = JSON.parse(readFileSync('node_modules/bootstrap/package.json', 'utf8'));
+  await expect(about).toContainText(`Bootstrap ${bootstrap.version}`);
   await expect(about).toContainText(`${themes.length} themes discovered automatically`);
   await about.getByRole('button', { name: 'Turn on Bootstrap lens', exact: true }).click();
   await expect(about).toHaveCount(0);

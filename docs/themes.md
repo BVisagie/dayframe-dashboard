@@ -105,10 +105,11 @@ theme's choices.
 
 Form controls use the emphasized border token so their boundaries meet 3:1
 without strengthening every decorative panel divider. Switch thumbs use body
-ink when off and the primary contrast colour when on. Alpha.1 declares
-`--switch-checked-indicator-bg` but does not consume it; the shared layer
-bridges it to `--switch-indicator-bg` in the checked state. This token bridge
-can be removed when Bootstrap consumes its checked-indicator token directly.
+ink when off and the primary contrast colour when on. Bootstrap alpha.2 reads
+`--switch-checked-indicator-bg` directly. Its progress bars use system colours
+in forced-colours mode. Calendar selection and event dots still need their own
+system-colour rules. Use Bootstrap’s `font-tabular-nums` for the clock and
+changing readings in every theme.
 
 A theme may bundle fonts: Default imports `@fontsource-variable/geist` and
 `@fontsource-variable/geist-mono` at the top of its `theme.css`, so the

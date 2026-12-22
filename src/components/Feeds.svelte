@@ -98,7 +98,7 @@
       >
         <!-- Forced colours drop the active fill, so the check keeps the choice visible. -->
         {#each ['all', ...enabled] as item}<button
-            class={`chip focus-ring ${category === item ? 'theme-primary active' : ''}`}
+            class={`chip ${category === item ? 'theme-primary active' : ''}`}
             aria-pressed={category === item}
             onclick={() => choose(item)}
             >{#if category === item}<span class="chip-icon"

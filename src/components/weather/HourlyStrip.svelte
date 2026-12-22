@@ -57,7 +57,7 @@
           <th
             scope="row"
             role="rowheader"
-            class="fw-normal fg-2 font-monospace tabular-nums text-nowrap"
+            class="fw-normal fg-2 font-monospace font-tabular-nums text-nowrap"
             >{formatHour(hour.time, settings)}</th
           >
           <!-- svelte-ignore a11y_no_redundant_roles -->
@@ -69,7 +69,7 @@
           <!-- svelte-ignore a11y_no_redundant_roles -->
           <td
             role="cell"
-            class={`w-3 fw-semibold font-monospace tabular-nums ${dense ? '' : 'fs-lg'}`}
+            class={`w-3 fw-semibold font-monospace font-tabular-nums ${dense ? '' : 'fs-lg'}`}
             >{degrees(hour.temperature)}</td
           >
           <!-- svelte-ignore a11y_no_redundant_roles -->
@@ -89,7 +89,7 @@
                 style:width={`${hour.precipitation}%`}
               ></div>
             </div>
-            <span class="w-3 text-end small fg-2 font-monospace tabular-nums"
+            <span class="w-3 text-end small fg-2 font-monospace font-tabular-nums"
               >{hour.precipitation}%</span
             >
           </td>

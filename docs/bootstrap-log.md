@@ -2,8 +2,7 @@
 
 ## 6.0.0-alpha.1 — initial application
 
-The initial dependency is exactly `6.0.0-alpha.1`. No upgrade is included in
-this build. The feature map in `roadmap.md` follows the published package.
+The initial release pinned `6.0.0-alpha.1`. The roadmap tracks the current pin.
 
 Bootstrap is compiled through its Sass module API. Complete dashboard colour
 roles extend `$theme-colors`. A build plugin nests Bootstrap's own layers in
@@ -326,11 +325,50 @@ Review intentional visual changes before updating their baselines in the
 pinned container; remove custom workarounds when Bootstrap gains the missing
 capability.
 
-## 6.0.0-alpha.2 — review pending
+## 6.0.0-alpha.2 — 22 December 2026
 
-Candidate pin prepared by the weekly registry check. Before merge, record token
-changes, component adoption, workarounds and the app CSS footprint, and review
-the feature map. Run `npm run check`, `npm test`, `npm run build` and the fast
-`npm run test:browser`, and manually review affected controls and themes.
-Require CI and the trusted full-history secret check on this candidate.
-Additional browser engines and viewport cases are optional developer checks.
+[Issue #28](https://github.com/BVisagie/dayframe-dashboard/issues/28) tracks
+the [alpha.2 migration](https://getbootstrap.com/docs/6.0/guides/migration/#alpha-2-changes).
+The exact pin fixes the Datepicker and Toggler advisories. Vite targets Chrome
+and Edge 138, Firefox 147 and Safari and iOS 26. The Sass surface maps and role
+keys remain valid. No overrides used the removed table, form-text or navbar
+toggler tokens or the renamed colour opacity utilities.
+
+### Components and gaps
+
+- Feed filters keep single-choice chip buttons and their visible check. The
+  component now supplies the focus ring. Removed the obsolete Chips import and
+  action and moved the shared lens and About link to the component docs.
+  Combobox owns editable chip input. Dayframe needs only a single city choice.
+- Combobox and Menu share a toggle. A Chromium probe found seven menu listeners
+  before and after five rounds of arrow, Home, End and Escape keys, zero after
+  disposal and no console warnings. This retires the alpha.1 limitation in
+  [#42965](https://github.com/twbs/bootstrap/issues/42965).
+- Datepicker preserves the original input and listeners. Removed the clone
+  replacement and explicit input anchor. Bootstrap positions the top-layer
+  calendar against the adornment, formats the visible date by locale and keeps
+  ISO dates in the selection. The action sets the combobox role alongside
+  Bootstrap’s expanded state and popup reference. Tab enters the controls.
+  Bootstrap lacks Dayframe’s direct ArrowDown shortcut from the open read-only
+  field to the selected date, so the action supplies that one focus handoff.
+  Bootstrap owns navigation inside the popup, dismissal and focus return.
+- Replaced the numeric CSS helper with `font-tabular-nums`. Removed the switch
+  bridge for [#43143](https://github.com/twbs/bootstrap/issues/43143) and the
+  forced-colours progress bar override. Checked chip focus and switch thumbs in
+  all five theme and scheme pairs, including forced colours. Kept event dots
+  and selected-day colours for the custom calendar.
+- Range refreshes its ticks and fill, but JavaScript still writes
+  `--bs-range-fill` and our direct Sass build reads `--range-fill`. Keep that
+  [bridge](https://github.com/twbs/bootstrap/issues/43098) and update after
+  Svelte writes a programmatic reset.
+- The dashboard uses CSS Grid, so flex row gutter changes need no conversion.
+  The removal of global scrollbar space and the monospace sizing changes
+  affect the shell, readings and wrapping. The 16 required Resolute captures
+  reflect these changes, including the new release on Feeds. The fixed footer
+  fixture stays historical. The remaining feature map entries retain their
+  existing components, including the Tab and NavOverflow integration, overlays,
+  data presentation, reminder focus and loading states.
+
+On Node 26.13.0 the app SCSS fell from **3,376 to 3,022 source bytes** and
+from **1,344 to 1,194 gzip bytes**. This measures the same source file before
+and after the upgrade, independently of Bootstrap’s compiled assets.

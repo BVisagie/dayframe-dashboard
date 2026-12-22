@@ -153,7 +153,7 @@ export default defineConfig(({ command }) => ({
     },
   ],
   build: {
-    cssTarget: ['chrome130', 'edge130', 'firefox132', 'safari18', 'ios18'],
+    cssTarget: ['chrome138', 'edge138', 'firefox147', 'safari26', 'ios26'],
     cssMinify: 'lightningcss',
     sourcemap: false,
   },

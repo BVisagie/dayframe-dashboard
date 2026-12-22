@@ -57,7 +57,7 @@
       <div
         class={`d-flex gap-3 border-start border-3 border-${calendarRole(event.calendar)} ps-3`}
       >
-        <p class="w-4 flex-shrink-0 small tabular-nums m-0">
+        <p class="w-4 flex-shrink-0 small font-tabular-nums m-0">
           {#if event.allDay}All day{:else}<time datetime={event.start}
               >{time(event.start)}</time
             >{#if !compact}<time class="d-block fg-2" datetime={event.end}

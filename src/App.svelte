@@ -751,7 +751,7 @@
     <div class="d-flex align-items-center gap-3 sm:gap-5 ms-auto">
       <div class="text-end">
         <div
-          class="dashboard-clock font-monospace fs-xl fw-semibold lh-1 tabular-nums"
+          class="dashboard-clock font-monospace fs-xl fw-semibold lh-1 font-tabular-nums"
           aria-label="Current time"
         >
           {formatTime(now, settings)}
@@ -951,7 +951,7 @@
                     <p
                       class={`hero-context ${compactDesktop ? '' : 'fs-lg'} fg-2 m-0`}
                     >
-                      <span class="tabular-nums"
+                      <span class="font-tabular-nums"
                         >{formatTime(heroEvent.start, settings)}–{formatTime(
                           heroEvent.end,
                           settings,
@@ -987,7 +987,7 @@
                   {#if heroCountdown}<div>
                       <p class="fg-2 m-0">{heroCountdown.label}</p>
                       <p
-                        class={`hero-countdown ${compactDesktop ? 'text-4xl' : 'text-6xl'} font-monospace fw-medium lh-1 tabular-nums m-0`}
+                        class={`hero-countdown ${compactDesktop ? 'text-4xl' : 'text-6xl'} font-monospace fw-medium lh-1 font-tabular-nums m-0`}
                       >
                         <time datetime={heroCountdown.at}
                           >{formatCountdown(
@@ -1004,7 +1004,7 @@
                         <span
                           >{attentionAgent.name}
                           {attentionAllowance.label.toLowerCase()}</span
-                        ><span class="fw-medium tabular-nums"
+                        ><span class="fw-medium font-tabular-nums"
                           >{attentionAllowance.remainingPercent}% left</span
                         >
                       </div>
@@ -1048,7 +1048,7 @@
                       ><span><Icon name="geo-alt" /> {heroEvent.location}</span>
                     </div>
                     {#if followingEvent && !compactDesktop}<p class="fg-2 m-0">
-                        Then <span class="tabular-nums fg-1"
+                        Then <span class="font-tabular-nums fg-1"
                           >{formatTime(followingEvent.start, settings)}</span
                         >
                         <span class="fg-1">{followingEvent.title}</span>
@@ -1070,7 +1070,7 @@
                               class={`avatar avatar-xs theme-${agent.id}`}
                               aria-hidden="true">{agent.initials}</span
                             ><span class="flex-grow-1">{agent.name}</span><span
-                              class="small fg-2 tabular-nums"
+                              class="small fg-2 font-tabular-nums"
                               >{limitingAllowance(agent).remainingPercent}% {limitingAllowance(
                                 agent,
                               ).label.toLowerCase()}</span
