@@ -100,8 +100,8 @@ in how Dayframe uses Bootstrap.
   transparent, nav and pill backgrounds use `--bg-2`/`--bg-3`, and dialog,
   menu, popover, toast and datepicker surfaces use `--bg-1`. This removed the
   striped list rows, grey table cells and the white bar behind the view pills
-  without any app-layer CSS. The missing "raised surface" role is drafted as
-  upstream feedback.
+  without any app-layer CSS. The maintainer raised the surface question in
+  [v6 Feedback #43163](https://github.com/orgs/twbs/discussions/43163).
 - **Scales.** Theme-base no longer redefines `--radius-1…9` or the
   `--box-shadow*` tokens; Bootstrap's `$radius` and `$shadows` (with
   `--shadow-color` and `--shadow-strength`) now apply, so dark mode deepens
@@ -111,8 +111,8 @@ in how Dayframe uses Bootstrap.
   breakpoint that matches their own width (the hero's aside splits at `md`).
 - **Nav overflow.** `.nav-overflow` is `flex: 1 1 0`. As a direct child of a
   column flex shell it grew into the free height and pushed the view heading
-  down by up to 90 px. Placing it in the navbar's row removes the growth; the
-  column case is drafted as an upstream bug report.
+  down by up to 90 px. Placing it in the navbar's row removes the growth.
+  [Issue #43162](https://github.com/twbs/bootstrap/issues/43162) covers the column case.
 - **Prose.** `.prose` sets `max-width: 1000px; margin-inline: auto`, so a
   feed excerpt using it was centred inside its row. `prose` now styles only
   the About dialog's running text.
@@ -155,9 +155,8 @@ in how Dayframe uses Bootstrap.
   and dry hours of a wet day show cloud, so the hourly strip has something
   to show.
 
-The three upstream drafts (nav-overflow growth, surface token, prose
-centring) are in `docs/plans/upstream-feedback.md`, checked against open and
-closed issues, pull requests and the v6 Feedback discussions on 2026-10-22.
+The [original research](https://github.com/BVisagie/dayframe-dashboard/blob/a6d7d1b085d167af48bc72ae5a6df5c6a24193a3/docs/plans/upstream-feedback.md)
+records the issue, PR and discussion searches from 22 October 2026.
 
 ### Header and reminder follow-up (October 2026)
 
@@ -372,3 +371,13 @@ toggler tokens or the renamed colour opacity utilities.
 On Node 26.13.0 the app SCSS fell from **3,376 to 3,022 source bytes** and
 from **1,344 to 1,194 gzip bytes**. This measures the same source file before
 and after the upgrade, independently of Bootstrap’s compiled assets.
+
+### Upstream follow-up
+
+The [alpha.2 examples and draft replies](plans/upstream-feedback.md) reproduce
+the column growth in [#43162](https://github.com/twbs/bootstrap/issues/43162)
+and the Prose width cap in [#43530](https://github.com/twbs/bootstrap/issues/43530).
+The local background scale suggested in [#43163](https://github.com/orgs/twbs/discussions/43163)
+keeps the card, nested list item and table cell on the same surface in both
+schemes. All three examples agree in Chromium, Firefox and WebKit. Dayframe
+keeps its existing navbar, About text and theme configuration.

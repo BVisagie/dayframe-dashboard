@@ -163,7 +163,7 @@ inspection labels survive layout changes.
 | [setup-node](https://github.com/actions/setup-node/releases/tag/v7.2.0)                                | 7.2.0                              |
 | [upload-artifact](https://github.com/actions/upload-artifact/releases/tag/v7.0.2)                      | 7.0.2                              |
 | [download-artifact](https://github.com/actions/download-artifact/releases/tag/v8.0.2)                  | 8.0.2                              |
-| [upload-pages-artifact](https://github.com/actions/upload-pages-artifact/releases/tag/v5.0.0)          | 5.0.0                              |
+| [upload-pages-artifact](https://github.com/actions/upload-pages-artifact/releases/tag/v5.0.1)          | 5.0.1                              |
 | [deploy-pages](https://github.com/actions/deploy-pages/releases/tag/v5.0.1)                            | 5.0.1                              |
 | [Node](https://github.com/nodejs/node/releases/tag/v26.15.1)                                           | 26.15.1                            |
 | [Hosted runner](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2604-Readme.md) | Ubuntu 26.04 GA, x64               |
@@ -175,11 +175,12 @@ and maintenance. These upgrades preserve permissions, deployment gates,
 required job names and the three-job, 34-case browser requirement for all
 changes, including upgrades.
 
-The latest official Pages upload composite embeds upload-artifact 7.0.0,
-behind the direct 7.0.2 pin. This upstream-owned dependency is retained with
-the newest released composite; packaging is not forked solely to force a
-nested patch upgrade. Its [pinned source](https://github.com/actions/upload-pages-artifact/blob/fc324d3547104276b827a68afc52ff2a11cc49c9/action.yml)
-records that nested reference.
+[PR #39](https://github.com/BVisagie/dayframe-dashboard/pull/39) updates the
+Pages upload composite to 5.0.1. Its [pinned source](https://github.com/actions/upload-pages-artifact/blob/184611a949513b20f61dfa428290541c8711cfdf/action.yml)
+embeds upload-artifact 7.0.1. Dayframe keeps its direct 7.0.2 pin and leaves
+the nested dependency to the upstream action. [Main CI](https://github.com/BVisagie/dayframe-dashboard/actions/runs/51127260618)
+and [Pages deployment](https://github.com/BVisagie/dayframe-dashboard/actions/runs/51127545651)
+passed on the merge commit.
 
 Git, GitHub CLI, Docker and action-internal Node runtimes remain managed by
 the official runner/action images. Bundled tools can trail upstream; using
