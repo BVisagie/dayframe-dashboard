@@ -108,7 +108,7 @@ extra coverage, such as
 `npx playwright test tests/browser/dashboard.spec.ts --project=firefox`.
 See [CI setup](docs/ci.md) for details.
 
-Browser validation uses Playwright 1.64.1 and its pinned Resolute container.
+Browser validation uses Playwright 1.66.1 and its pinned Resolute container.
 Optional projects retain Chromium, Firefox and WebKit coverage and 400 Chromium
 screenshots at eight viewports, each at device pixel ratios 1 and 2. Clock,
 seed, locale and time zone are fixed. Remote APIs are mocked in tests.

@@ -23,7 +23,7 @@ Feature-branch pushes do not start a second copy of PR CI. Concurrency groups
 include the event name and branch. A new run cancels an older run only within
 that group; manual dispatches cannot cancel PR or push runs, or be cancelled
 by them. Jobs use Ubuntu 26.04 and exact Node 26.13.0; browser tests run in
-`mcr.microsoft.com/playwright:v1.64.1-resolute`, matching Playwright 1.64.1.
+`mcr.microsoft.com/playwright:v1.66.1-resolute`, matching Playwright 1.66.1.
 The workflow pins its OCI digest, and capture guards require Resolute.
 The browser report and build are retained for seven days. Every browser run
 builds and serves the production bundle, uses two workers and has zero retries.
@@ -437,6 +437,22 @@ each differs only in the version digits of the footer credit, apart from two
 single antialiased header pixels in Default light Weather at 1280×720.
 Dimensions, assertions, tags and tolerances are unchanged, and the same run
 passed all 18 functional cases.
+
+## December 2026 screenshot review
+
+The alpha.2 migration uses the pinned Playwright 1.64.1 Resolute image for
+comparison with alpha.1. The removal of global scrollbar reservation changes
+the space available for panels. Monospace sizing and the release badge also
+change. The dependency sweep passes these same 16 required screenshots.
+
+Playwright 1.66.1 moves the pinned headless Chromium from 156 to 161. A second
+review in its own Resolute image covers text rendering and wrapping in all
+16 required captures. The eight 1280×720 captures keep their dimensions.
+At 390×844, full-page Feeds grows by 21 CSS pixels in Default light, Summary
+by 26 in Nebuchadnezzar and by 17 in both Tideline schemes. The other four
+keep their dimensions. Both reviews use the same fixed clock, seed, footer
+fixture and comparator. Local captures use the guarded container path.
+The other 384 optional images retain their historical provenance.
 
 ## Weekly maintenance
 

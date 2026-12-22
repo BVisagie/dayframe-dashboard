@@ -23,7 +23,7 @@ All direct pins were checked against their supported release tracks:
 | `vanilla-calendar-pro`                            | `3.4.3`                             |
 | `@axe-core/playwright`                            | `4.14.1`                            |
 | `@eslint/js`                                      | `10.0.1`                            |
-| `@playwright/test`                                | `1.64.1`                            |
+| `@playwright/test`                                | `1.66.1`                            |
 | `@sveltejs/vite-plugin-svelte`                    | `7.4.0`                             |
 | `@types/node`                                     | `26.6.12`                           |
 | `@typescript/native`                              | `npm:typescript@7.1.2`              |
@@ -145,8 +145,10 @@ packages and both Bootstrap peers. Sass stays on 1.109.0 because
 The compatible transitive refresh and deduplication leave one Playwright core
 shared by axe and the test runner. The lock contains 208 non-root nodes and
 202 distinct package names. A clean install, `npm ls --all`, the full audit
-and the production audit pass without overrides. The separate Playwright
-upgrade pairs the runner and container.
+and the production audit pass without overrides. The Playwright 1.66.1 upgrade pairs
+the runner with the Resolute OCI index
+`sha256:07fc423d482c7c7f6d901f2f0ed3b1c8d091210f10d413a4ea03d8d3a24ec8d7`.
+See [capture review](ci.md#december-2026-screenshot-review).
 
 Svelte’s `fromAction` preserves action updates and disposal. The template uses
 class arrays and derived declarations. Initial tab classes still come from the
@@ -165,7 +167,7 @@ inspection labels survive layout changes.
 | [deploy-pages](https://github.com/actions/deploy-pages/releases/tag/v5.0.1)                            | 5.0.1                              |
 | [Node](https://github.com/nodejs/node/releases/tag/v26.13.0)                                           | 26.13.0                            |
 | [Hosted runner](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2604-Readme.md) | Ubuntu 26.04 GA, x64               |
-| [Playwright container](https://playwright.dev/docs/docker)                                             | 1.64.1-resolute, pinned OCI digest |
+| [Playwright container](https://playwright.dev/docs/docker)                                             | 1.66.1-resolute, pinned OCI digest |
 | [Gitleaks](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1)                                  | 8.30.1, pinned OCI digest          |
 
 All 24 direct workflow references were audited, including trusted deployment
