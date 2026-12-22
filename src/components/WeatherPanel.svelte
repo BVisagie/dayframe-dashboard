@@ -111,7 +111,7 @@
           <p
             class={`weather-temperature ${dense ? 'text-5xl' : 'text-6xl'} fw-medium lh-1 m-0 text-nowrap`}
           >
-            <span class="font-monospace tabular-nums"
+            <span class="font-monospace font-tabular-nums"
               >{Math.round(weather.temperature)}</span
             ><span class="fs-2xl fg-2">°{unit}</span>
           </p>
@@ -126,7 +126,7 @@
           >
             <dt class="fw-normal fg-2">{measure.label}</dt>
             <dd
-              class={`${dense ? 'fs-lg' : 'fs-xl'} font-monospace tabular-nums m-0`}
+              class={`${dense ? 'fs-lg' : 'fs-xl'} font-monospace font-tabular-nums m-0`}
             >
               {measure.value}
             </dd>
@@ -134,7 +134,7 @@
         <div>
           <dt class="fw-normal fg-2"><Icon name="sunrise" /> Sunrise</dt>
           <dd
-            class={`${dense ? 'fs-lg' : 'fs-xl'} font-monospace tabular-nums m-0`}
+            class={`${dense ? 'fs-lg' : 'fs-xl'} font-monospace font-tabular-nums m-0`}
           >
             <time datetime={day.sunrise}
               >{formatSunTime(day.sunrise, { locale, hourCycle })}</time
@@ -144,7 +144,7 @@
         <div>
           <dt class="fw-normal fg-2"><Icon name="sunset" /> Sunset</dt>
           <dd
-            class={`${dense ? 'fs-lg' : 'fs-xl'} font-monospace tabular-nums m-0`}
+            class={`${dense ? 'fs-lg' : 'fs-xl'} font-monospace font-tabular-nums m-0`}
           >
             <time datetime={day.sunset}
               >{formatSunTime(day.sunset, { locale, hourCycle })}</time
@@ -188,7 +188,7 @@
       <p
         class={`${dense ? 'text-4xl' : 'text-5xl'} fw-medium lh-1 m-0 text-nowrap`}
       >
-        <span class="font-monospace tabular-nums"
+        <span class="font-monospace font-tabular-nums"
           >{Math.round(weather.temperature)}</span
         ><span class="fs-xl fg-2">°{unit}</span>
       </p>
@@ -199,16 +199,16 @@
     </div>
     <p class="fg-2 m-0 d-flex flex-wrap column-gap-4">
       <span
-        >Feels like <span class="fg-1 font-monospace tabular-nums"
+        >Feels like <span class="fg-1 font-monospace font-tabular-nums"
           >{degrees(weather.feelsLike)}</span
         ></span
       ><span
-        >Wind <span class="fg-1 font-monospace tabular-nums"
+        >Wind <span class="fg-1 font-monospace font-tabular-nums"
           >{Math.round(weather.wind)}</span
         >
         {speed}</span
       >{#if !days.length}<span
-          ><span class="fg-1 font-monospace tabular-nums"
+          ><span class="fg-1 font-monospace font-tabular-nums"
             >{day.precipitation}%</span
           > chance of rain</span
         >{/if}

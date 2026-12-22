@@ -168,15 +168,10 @@
             class="visually-hidden">Jump to a date</span
           ><input
             id="jump-date"
-            class="form-ghost tabular-nums"
+            class="form-ghost font-tabular-nums"
             size="10"
             use:datepicker={{
               placement: 'auto',
-              // Bootstrap anchors to a .form-adorn wrapper by default, but the
-              // calendar peer restores a clone of its anchor when the picker is
-              // rebuilt for a new locale. Anchoring to the input keeps the
-              // node Svelte owns, and keeps aria-haspopup on the input.
-              positionElement: '#jump-date',
               selectedDates: [selected],
               locale: settings.locale,
               firstWeekday: settings.firstDay,
@@ -210,7 +205,7 @@
             aria-pressed={selected === date}
             aria-label={`${formatDate(day, settings.locale, { dateStyle: 'full' })}, ${count} ${count === 1 ? 'event' : 'events'}`}
             onclick={() => chooseDate(date)}
-            ><span class:fw-bold={date === today} class="tabular-nums"
+            ><span class:fw-bold={date === today} class="font-tabular-nums"
               >{day.getDate()}</span
             >{#if count}<span
                 class={`d-flex gap-1 ${titled ? 'lg:d-none' : ''}`}
@@ -229,7 +224,7 @@
                 >{#if count > 2}<span
                     class={selected === date
                       ? 'badge'
-                      : 'small fg-2 tabular-nums'}>+{count - 2}</span
+                      : 'small fg-2 font-tabular-nums'}>+{count - 2}</span
                   >{/if}</span
               >{#each dayEvents.slice(0, 2) as event (event.id)}<span
                   class={`badge badge-subtle theme-${calendarRole(event.calendar)} d-block text-truncate text-start`}
@@ -285,7 +280,7 @@
                 </h3>{/if}
               <div class="d-flex gap-3">
                 <span
-                  class="w-6 flex-shrink-0 small fg-2 tabular-nums text-nowrap"
+                  class="w-6 flex-shrink-0 small fg-2 font-tabular-nums text-nowrap"
                   >{formatDate(day, settings.locale, { weekday: 'short' })}
                   {event.allDay ? '' : time(event.start)}</span
                 ><span

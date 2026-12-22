@@ -8,7 +8,6 @@ import {
   Datepicker,
   Combobox,
   Range,
-  Chips,
   Tab,
   Toast,
 } from 'bootstrap';
@@ -100,6 +99,33 @@ export const datepicker: Action<HTMLElement, DatepickerOptions> = (
 ) => {
   let options = initial;
   let plugin = new Datepicker(node, options);
+  // Bootstrap creates aria-controls and aria-expanded on this read-only field.
+  node.setAttribute('role', 'combobox');
+  // Bootstrap enters the popup with Tab. Dayframe also lets ArrowDown
+  // move directly from the read-only date field to the selected day.
+  function enterCalendar(event: KeyboardEvent) {
+    if (
+      event.key !== 'ArrowDown' ||
+      event.defaultPrevented ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      node.getAttribute('aria-expanded') !== 'true'
+    )
+      return;
+    const popup = document.getElementById(
+      node.getAttribute('aria-controls') ?? '',
+    );
+    const selected = popup?.querySelector<HTMLButtonElement>(
+      '[data-vc-date-selected] [data-vc-date-btn]:enabled',
+    );
+    if (selected) {
+      event.preventDefault();
+      selected.focus();
+    }
+  }
+  node.addEventListener('keydown', enterCalendar);
   const structure = (value: DatepickerOptions) =>
     JSON.stringify({ ...value, selectedDates: undefined });
   return {
@@ -108,18 +134,7 @@ export const datepicker: Action<HTMLElement, DatepickerOptions> = (
         structure(next) !== structure(options) ||
         next.dateFormat !== options.dateFormat
       ) {
-        const parent = node.parentNode;
-        const nextSibling = node.nextSibling;
         plugin.dispose();
-        // The calendar peer restores a clone on disposal. Keep the node that
-        // Svelte owns, including its actions and listeners, when rebuilding.
-        if (parent && !node.isConnected) {
-          const replacement = nextSibling
-            ? nextSibling.previousSibling
-            : parent.lastChild;
-          if (replacement) parent.replaceChild(node, replacement);
-          else parent.appendChild(node);
-        }
         plugin = new Datepicker(node, next);
       }
       if (
@@ -131,6 +146,8 @@ export const datepicker: Action<HTMLElement, DatepickerOptions> = (
       options = next;
     },
     destroy() {
+      node.removeEventListener('keydown', enterCalendar);
+      node.removeAttribute('role');
       plugin.dispose();
     },
   };
@@ -152,7 +169,6 @@ export const range: Action<HTMLElement, number> = (node) => {
     },
   };
 };
-export const chips = attach(Chips as Factory);
 export const tab = attach(Tab as Factory);
 /** Bootstrap owns view switching; application state asks the plugin to show a tab. */
 export function showTab(node: HTMLElement): Promise<void> {
@@ -202,7 +218,7 @@ const docsSections: Record<string, string> = {
   table: 'content/tables',
   toast: 'components/toasts',
   check: 'forms/checkbox',
-  chip: 'forms/chips',
+  chip: 'components/chips',
   combobox: 'forms/combobox',
   datepicker: 'forms/datepicker',
   'form-field': 'forms/field',

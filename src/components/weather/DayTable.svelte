@@ -55,11 +55,11 @@
             >{weatherLabel(day.code)}</span
           ></td
         >
-        <td class="text-nowrap fg-2 font-monospace tabular-nums"
+        <td class="text-nowrap fg-2 font-monospace font-tabular-nums"
           ><Icon name="droplet" />
           {day.precipitation}%</td
         >
-        <td class="text-end fg-2 font-monospace tabular-nums"
+        <td class="text-end fg-2 font-monospace font-tabular-nums"
           >{degrees(day.low)}</td
         >
         <td class="w-100"
@@ -72,7 +72,7 @@
             height={dense ? '0.375rem' : '0.5rem'}
           /></td
         >
-        <td class="fw-semibold font-monospace tabular-nums pe-0"
+        <td class="fw-semibold font-monospace font-tabular-nums pe-0"
           >{degrees(day.high)}</td
         >
       </tr>{/each}

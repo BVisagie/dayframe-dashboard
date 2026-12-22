@@ -17,7 +17,7 @@ All direct pins were checked against their supported release tracks:
 | `@fontsource-variable/geist`                      | `5.3.0`                             |
 | `@fontsource-variable/geist-mono`                 | `5.3.0`                             |
 | `@fontsource-variable/martian-mono`               | `5.3.0`                             |
-| `bootstrap`                                       | `6.0.0-alpha.1`                     |
+| `bootstrap`                                       | `6.0.0-alpha.2`                     |
 | `bootstrap-icons`                                 | `1.13.2`                            |
 | `svelte`                                          | `5.59.2`                            |
 | `vanilla-calendar-pro`                            | `3.4.2`                             |
@@ -47,8 +47,7 @@ complete Svelte checker. See [the checker peer metadata](https://registry.npmjs.
 
 Bootstrap's npm `latest` tag points to v5, so using it would downgrade the
 demonstrator. [Published metadata](https://registry.npmjs.org/bootstrap) confirms
-6.0.0-alpha.2 is the newest v6 release. The pin stays at 6.0.0-alpha.1 until
-that release's dedicated upgrade PR. Other prereleases, including Playwright and Prettier alphas, are excluded.
+6.0.0-alpha.2 is the newest v6 release. The dedicated upgrade pins it exactly. Other prereleases, including Playwright and Prettier alphas, are excluded.
 
 The original graph audit covered 181 lockfile nodes and 176 package names.
 It found no compatible lock-only refreshes and no registry advisory findings
@@ -133,7 +132,7 @@ used. `npm audit` now reports **zero vulnerabilities**, including development
 packages. The lockfile contains 210 non-root package nodes and 205 distinct
 actual package names.
 
-Bootstrap 6.0.0-alpha.2 is published and gets its own dedicated upgrade.
+Bootstrap 6.0.0-alpha.2 was reserved for its own dedicated upgrade.
 Playwright 1.65 is available but stays at 1.64.1 until it is upgraded with its
 container image and baselines, as described in [CI](ci.md#weekly-maintenance).
 

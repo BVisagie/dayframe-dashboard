@@ -97,7 +97,7 @@
               )}
               <li class="page-item" class:active={page === hourPage}>
                 <button
-                  class="page-link font-monospace tabular-nums"
+                  class="page-link font-monospace font-tabular-nums"
                   aria-label={`Hours from ${start}`}
                   aria-current={page === hourPage ? 'true' : undefined}
                   onclick={() => (hourPage = page)}>{start}</button
