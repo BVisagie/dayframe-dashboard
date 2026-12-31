@@ -41,6 +41,6 @@
     "sass": "2.3.0",
     "svelte-check": "4.8.2",
     "typescript": "npm:@typescript/typescript6@6.0.2",
-    "vite": "8.4.5"
+    "vite": "8.4.6"
   }
 }
