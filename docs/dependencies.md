@@ -1,6 +1,6 @@
 # Dependency audit
 
-Package pins rechecked on 22 December 2026 against public npm metadata, official release/tag
+Package pins rechecked on 31 December 2026 against public npm metadata, official release/tag
 records and container manifests. Ordinary dependencies use current stable
 releases; Bootstrap follows the newest published v6 prerelease. The exact
 package graph is in `package-lock.json`; workflow Actions use full commit SHAs.
@@ -12,14 +12,14 @@ All direct pins were checked against their supported release tracks:
 | Package                                           | Pin                                 |
 | ------------------------------------------------- | ----------------------------------- |
 | `@floating-ui/dom`                                | `1.8.1`                             |
-| `@fontsource-variable/atkinson-hyperlegible-mono` | `5.3.1`                             |
-| `@fontsource-variable/atkinson-hyperlegible-next` | `5.3.1`                             |
-| `@fontsource-variable/geist`                      | `5.3.1`                             |
-| `@fontsource-variable/geist-mono`                 | `5.3.1`                             |
-| `@fontsource-variable/martian-mono`               | `5.3.1`                             |
+| `@fontsource-variable/atkinson-hyperlegible-mono` | `6.0.1`                             |
+| `@fontsource-variable/atkinson-hyperlegible-next` | `6.0.1`                             |
+| `@fontsource-variable/geist`                      | `6.0.2`                             |
+| `@fontsource-variable/geist-mono`                 | `6.0.2`                             |
+| `@fontsource-variable/martian-mono`               | `6.0.3`                             |
 | `bootstrap`                                       | `6.0.0-alpha.2`                     |
 | `bootstrap-icons`                                 | `1.13.2`                            |
-| `svelte`                                          | `5.63.0`                            |
+| `svelte`                                          | `5.64.0`                            |
 | `vanilla-calendar-pro`                            | `3.4.3`                             |
 | `@axe-core/playwright`                            | `4.14.1`                            |
 | `@eslint/js`                                      | `10.0.1`                            |
@@ -36,7 +36,7 @@ All direct pins were checked against their supported release tracks:
 | `sass`                                            | `1.109.0`                           |
 | `svelte-check`                                    | `4.8.2`                             |
 | `typescript`                                      | `npm:@typescript/typescript6@6.0.2` |
-| `vite`                                            | `8.4.5`                             |
+| `vite`                                            | `8.4.6`                             |
 
 TypeScript 7.1.2 supplies the CLI for tooling. Svelte checking uses the
 6.0.2 compatibility facade with the 6.0.3 compiler API through
@@ -155,6 +155,36 @@ class arrays and derived declarations. Initial tab classes still come from the
 untracked start view. The row fitting action toggles only its own class so
 inspection labels survive layout changes.
 
+## Dependency sweep, 31 December 2026
+
+This sweep advances `svelte` to `5.64.0` and all five bundled
+`@fontsource-variable/*` packages to `6.0.x` (`atkinson-hyperlegible-mono` and
+`atkinson-hyperlegible-next` `6.0.1`, `geist` and `geist-mono` `6.0.2`,
+`martian-mono` `6.0.3`), refreshing `public/third-party-notices.txt` to match
+the updated upstream licence headers. `vite.config.ts` keeps `.woff2` files
+external via `build.assetsInlineLimit` so Fontsource v6’s smaller `extra`
+subset is not inlined into the shared stylesheet and browsers still download
+only the active theme’s fonts. [PR #46](https://github.com/BVisagie/dayframe-dashboard/pull/46)
+already moved `vite` to `8.4.6`. `sass` remains on `1.109.0`, deferring
+[PR #47](https://github.com/BVisagie/dayframe-dashboard/pull/47) (`sass`
+`2.3.0`): although `bootstrap@6.0.0-alpha.2` and `src/styles/app.scss` compile
+without warnings under Sass 2.3.0, [Vite 8.4.6’s optional peer range](https://registry.npmjs.org/vite/8.4.6)
+(`^1.70.0`) rejects Sass 2.x during `npm install`. `vite@8.5.0-beta.0` widens
+that peer range to `^1.70.0 || ^2.0.0`; `sass` 2.x waits for `vite` 8.5.0
+stable.
+
+The compatible lockfile refresh updates `minimatch` to `11.0.31` and
+`@isaacs/nonrecursive-glob-match` to `1.1.14`, closing
+[GHSA-p9q2-3w37-w9wr](https://github.com/advisories/GHSA-p9q2-3w37-w9wr) and
+[GHSA-69rp-mmxg-f33g](https://github.com/advisories/GHSA-69rp-mmxg-f33g), along
+with `ajv` `6.15.1` and `fast-deep-equal` `3.1.5`. `svelte` `5.64.0` drops
+`aria-query` and `axobject-query`. The lockfile contains 206 non-root nodes and
+200 distinct package names. A clean install, `npm ls --all`, the full audit and
+the production audit pass with zero vulnerabilities and no overrides. Bootstrap
+(`6.0.0-alpha.2`), Playwright (`1.66.1` and its Resolute OCI digest), Node
+(`26.15.1`), Gitleaks (`8.30.1` and its OCI digest) and all six direct Actions
+remain current.
+
 ## Actions and execution environment
 
 | Dependency                                                                                             | Selected release                   |
@@ -170,7 +200,7 @@ inspection labels survive layout changes.
 | [Playwright container](https://playwright.dev/docs/docker)                                             | 1.66.1-resolute, pinned OCI digest |
 | [Gitleaks](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1)                                  | 8.30.1, pinned OCI digest          |
 
-All 24 direct workflow references were audited, including trusted deployment
+All 23 direct workflow references were audited, including trusted deployment
 and maintenance. These upgrades preserve permissions, deployment gates,
 required job names and the three-job, 34-case browser requirement for all
 changes, including upgrades.
