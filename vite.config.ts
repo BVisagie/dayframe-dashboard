@@ -153,6 +153,8 @@ export default defineConfig(({ command }) => ({
     },
   ],
   build: {
+    // Keep small font subsets external so visitors download only the active theme's faces.
+    assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined),
     cssTarget: ['chrome138', 'edge138', 'firefox147', 'safari26', 'ios26'],
     cssMinify: 'lightningcss',
     sourcemap: false,
